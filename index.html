@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Age Blasters: free 3D battle game to play with friends</title>
+<meta name="description" content="Free 3D battle game in your browser. Play alone or with up to 5 friends, on a laptop or phone. 25 maps, 10 game modes, from cavemen to robots. No download.">
+<link rel="canonical" href="https://dooty-booty.github.io/age-blasters/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Age Blasters">
+<meta property="og:title" content="Age Blasters: free 3D battle game to play with friends">
+<meta property="og:description" content="Free 3D battle game in your browser. Play alone or with up to 5 friends, on a laptop or phone. 25 maps, 10 game modes, from cavemen to robots. No download.">
+<meta property="og:url" content="https://dooty-booty.github.io/age-blasters/">
+<meta property="og:image" content="https://dooty-booty.github.io/age-blasters/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Age Blasters", "url": "https://dooty-booty.github.io/age-blasters/", "image": "https://dooty-booty.github.io/age-blasters/preview.jpg", "description": "Free 3D battle game in your browser. Play alone or with up to 5 friends, on a laptop or phone. 25 maps, 10 game modes, from cavemen to robots. No download.", "genre": ["Action", "Shooter"], "gamePlatform": ["Web browser", "Android"], "applicationCategory": "Game", "operatingSystem": "Any", "playMode": ["SinglePlayer", "MultiPlayer"], "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<meta name="claude:search" content="Age Blasters, a first-person 3D cartoon battle game played in the browser. Break the enemy gate, fight through the hall and up the stairs past royal guards, capture the king and carry him home, then defend his cage when a stronger army comes to free him. Play as cavemen, knights, pirates, a modern army or future robots. Fight with M16s, tower snipers, jeeps and tanks from the first round, against an army from the same evolution. Play alone, or with up to five friends in two teams, each on their own screen, with a room code or an invite link. Choose crazy weapons in Settings and every weapon gets its own trick: robot lasers lift enemies up and slam them down, pistols turn them into bombs, krakens grab them and hover bikes make them dance. Pick from 25 maps with hills and pits, each with its own goal, such as king of the hill, capture the flag, push the cart or the floor is lava. Buy and place 15 traps, such as spikes, a magic door, a disco floor or a chicken box. Every evolution also has its own special weapons, and powerups freeze enemies, turn them into chickens or call down meteors. Slide while you run and take cover behind rocks and sandbags. Send troops with cards, command your army and buy upgrades between rounds.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#16202e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@400;900&family=Fredoka:wght@500;600&display=swap">
+<style>
+:root{--blue:#2b62b8;--red:#d8402f;--gold:#ffc93c;--ink:#1d1a22;--wood:#8a5630;--stone:#e9dcb6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;height:100vh;height:100dvh;overflow:hidden;background:#5cc3cf;color:#fff;font:500 16px/1.4 Fredoka,system-ui,sans-serif;color-scheme:light;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+h1,h2,h3,.big{font-family:"Londrina Solid",Impact,sans-serif;font-weight:900;line-height:1;margin:0;letter-spacing:.02em}
+[hidden]{display:none!important}
+button{font:900 22px/1 "Londrina Solid",Impact,sans-serif;letter-spacing:.03em;color:var(--ink);background:var(--gold);border:3px solid var(--ink);border-radius:12px;padding:12px 24px;min-height:44px;cursor:pointer;box-shadow:0 5px 0 var(--ink);touch-action:manipulation}
+button:hover{background:#ffdb70}button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+button:focus-visible{outline:4px solid #fff;outline-offset:2px}
+/* heads-up display */
+#hud{position:fixed;inset:0;pointer-events:none}
+#top{position:absolute;top:14px;left:12px;right:148px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:10px;max-width:900px;margin:auto}
+.bar{height:30px;border:3px solid var(--ink);border-radius:15px;background:#3a3440;overflow:hidden;position:relative}
+.bar i{position:absolute;inset:0;transform-origin:0 0;transition:transform .15s}
+.bar b{position:absolute;inset:0;text-align:center;font:900 18px/24px "Londrina Solid",sans-serif;letter-spacing:.03em;text-shadow:0 1px 2px #000}
+.lab{font:900 19px/1.3 "Londrina Solid",sans-serif;letter-spacing:.02em;text-shadow:0 2px 0 var(--ink),0 0 4px var(--ink)}
+#ob i{background:var(--red)}#eb i{background:#3f73d8}
+#goal{position:absolute;top:84px;left:0;right:0;text-align:center;color:var(--gold);font-size:22px}
+#low{position:absolute;left:0;right:0;bottom:12px;display:grid;justify-items:center;gap:5px}
+#low .bar{width:min(300px,70vw)}#hp i{background:#4cb944}
+#cards{display:flex;gap:9px;margin-top:4px}
+.send{position:relative;width:82px;height:108px;padding:0 2px 5px;background:#fff8e8;border-radius:12px;box-shadow:none;pointer-events:auto;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;overflow:hidden}
+.send::before{content:"";position:absolute;inset:auto 0 0 0;height:var(--f);background:#ffe49a;z-index:0}.send.no::before{background:#e0d6c0}.send.no img{filter:grayscale(.8);opacity:.6}
+.send img{position:absolute;top:10px;left:-8px;width:calc(100% + 16px);height:66px;object-fit:contain}
+.send i{position:absolute;top:0;left:0;background:#7a4fc0;color:#fff;font-style:normal;font-size:17px;padding:4px 9px;border-radius:0 0 8px 0}.send span{position:relative;font-size:16px;letter-spacing:.01em}
+#cov{color:#8fe388}#side{position:absolute;left:16px;bottom:14px;display:grid;gap:2px}#gold{color:var(--gold)}
+#keys{position:absolute;right:16px;bottom:14px;text-align:right;font-size:14px;line-height:1.5;text-shadow:0 1px 3px #000,0 0 3px #000}
+#cross{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--ink)}
+#scope{position:absolute;inset:0;background:linear-gradient(#111,#111) 50% 50%/100% 1.5px no-repeat,linear-gradient(#111,#111) 50% 50%/1.5px 100% no-repeat,radial-gradient(circle at 50% 50%,#0000 0 min(38vw,38vh),#0b0b0e calc(min(38vw,38vh) + 3px))}
+#act{position:absolute;top:58%;left:0;right:0;display:grid;justify-items:center;gap:6px}#use{font-size:24px;padding:0 12px;text-align:center}#grab{width:180px;height:18px}#grab i{background:var(--gold)}
+#vnl{display:flex;align-items:center;gap:10px}#vn{width:190px;font:900 24px/1 "Londrina Solid",Impact,sans-serif;text-align:center;background:#fff8e8;color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:9px}#vl{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(560px,calc(100vw - 40px))}#vl[hidden],#vq[hidden],#vnl[hidden]{display:none}#vl div{background:#0004;border:3px solid var(--ink);border-radius:14px;padding:10px;display:grid;gap:7px;align-content:start;min-height:84px}#vl h3{color:var(--gold);font-size:22px}#vl span,#vl button{font:900 20px/1.1 "Londrina Solid",Impact,sans-serif;padding:8px;min-height:0;border-radius:9px;overflow-wrap:anywhere}#vl span{background:#fff2}#vl button{background:var(--stone);border-width:2px;box-shadow:none;min-height:40px}#vl i{font-size:14px;opacity:.8}#vq{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#vg:disabled{opacity:.5;cursor:default}
+.tag{position:absolute;left:0;top:0;background:var(--gold);color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:3px 9px;font:900 17px/1.2 "Londrina Solid",sans-serif;white-space:nowrap}#kU{background:var(--red);color:#fff}
+.bub{position:absolute;left:0;top:0;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:14px;padding:3px 11px;font:600 15px/1.35 Fredoka,sans-serif;white-space:nowrap}
+body.aim,body.aim *{cursor:none!important}body.aim #tools *,body.aim #gear,body.aim #gear *{cursor:pointer!important}body.aim .send{pointer-events:none}#msg{position:absolute;top:21%;left:0;right:0;text-align:center;font-size:clamp(28px,6vw,52px);text-shadow:0 4px 0 var(--ink),0 0 8px var(--ink);opacity:0;transition:opacity .25s;padding:0 16px}#msg.long{font-size:clamp(18px,3vw,28px)!important}
+#hurt{position:absolute;inset:0;box-shadow:inset 0 0 120px 30px #d01818;opacity:0}
+.num{position:absolute;left:0;top:0;font:900 26px/1 "Londrina Solid",sans-serif;text-shadow:0 2px 0 var(--ink),0 0 3px var(--ink);will-change:transform}
+/* panels */
+.panel{position:fixed;inset:0;display:grid;place-content:safe center;justify-items:center;gap:16px;padding:20px;text-align:center;overflow-y:auto;touch-action:pan-y}
+#title{align-content:center;background:radial-gradient(ellipse 34% 34% at 50% 53%,#1f4a16b8 0 50%,#1f4a1600 100%)}
+#title svg{width:min(170px,30vw);display:block;margin:0 auto -8px}
+#title h1{font-size:clamp(50px,10vw,108px)}
+#title p,#over p{max-width:44ch;margin:0;text-shadow:0 1px 4px #000}
+#shop,#over,#vs{background:#16202ecc}#vs{background:#16202ee6}.alt,#over button.alt{background:var(--stone)}#vs h2{font-size:clamp(34px,6vw,52px)}#vp{max-width:44ch;margin:0}#vc{font-size:clamp(64px,16vw,120px);letter-spacing:.14em;margin:0 0 0 .14em;color:var(--gold);user-select:text;-webkit-user-select:text}#vj{display:grid;gap:8px;justify-items:center}#vj div{display:flex;gap:10px}#vi{width:170px;font:900 28px/1 "Londrina Solid",Impact,sans-serif;letter-spacing:.14em;text-align:center;text-transform:uppercase;color:var(--ink);background:#fff8e8;border:3px solid var(--ink);border-radius:12px;padding:8px;user-select:text;-webkit-user-select:text;touch-action:auto}#vi:focus-visible{outline:4px solid #fff;outline-offset:2px}#kF,.tag.foe{background:#3f73d8;color:#fff}#kF.ally,.tag.ally{background:#7fe08a;color:var(--ink)}#vs.hall #vc{font-size:clamp(44px,9vw,76px)}#vq{position:sticky;bottom:0}.duel #top,.even #top{grid-template-columns:1fr 1fr}#shop{gap:11px}
+#shop h2,#over h2{font-size:clamp(34px,6vw,52px)}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:min(860px,100%)}
+.card{background:var(--stone);color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:0 5px 0 var(--ink);padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;font:500 14px/1.3 Fredoka,sans-serif;letter-spacing:0;text-align:center}
+.card:hover{background:#fff3cf}.card h3{font-size:22px}
+.card img{width:100%;height:104px;object-fit:contain;background:#7cc05a;border-radius:8px;border:2px solid var(--ink)}
+.card span{flex:1}.card b{font:900 20px/1.2 "Londrina Solid",sans-serif;color:#234f97}
+.card.sel{background:var(--gold)}.card:disabled{cursor:default;opacity:.62}
+.pows{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;width:min(860px,100%)}.pows .card{padding:8px 6px;font-size:13px;line-height:1.2;gap:3px}.pows .card h3{font-size:19px}.pows .card b{font-size:17px}.pows svg{width:34px;height:34px;fill:none;stroke:#7a4fc0;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#pow,#trp,#mps{background:#16202ee6}#mds,#res,#abt{background:#16202ef7}#abt p{margin:0;max-width:60ch}#ph,#tph{margin:0;font-size:24px;color:var(--gold)}#pt,#tpt{font-size:24px;color:var(--gold);margin:4px 0 0}#buf{color:var(--gold)}#purse{font-size:26px;color:var(--gold);margin:0}
+#dead{align-content:center;pointer-events:none;background:#30101055}
+#dead .row{pointer-events:auto;width:min(620px,100%)}#dead .card img{height:84px}#dead h2{font-size:44px;text-shadow:0 3px 0 var(--ink)}
+#tools{position:fixed;right:12px;top:12px}#pz{width:58px;height:58px;padding:0;background:#3a3440;border-radius:14px;box-shadow:none;display:grid;place-content:center}#pz::before{content:"";width:7px;height:22px;border:solid #fff;border-width:0 6px}
+.pick{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.pick button{font-size:19px;background:var(--stone);pointer-events:auto}.pick .sel{background:var(--gold)}body.one #cards .send:nth-child(4),body.one #tO,body.one #dead .pick,body.one #ord{display:none!important}
+#ss{max-width:52ch;margin:0}#over button+button{background:var(--stone)}
+/* game modes and stats */
+.modes{grid-template-columns:repeat(4,minmax(0,1fr))}.modes .card{min-height:112px;padding:10px}
+#rn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(620px,calc(100vw - 40px))}#rn div{background:var(--stone);color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:8px 6px;display:grid;gap:2px}#rn b{font:900 32px/1 "Londrina Solid",Impact,sans-serif;color:#b3281a}#rn span{font-size:14px;line-height:1.2}#rp{margin:0;max-width:56ch}
+#rw{width:min(760px,calc(100vw - 40px));overflow-x:auto;touch-action:pan-x pan-y}#rw:has(table:empty){display:none}#rt{width:100%;border-collapse:collapse;font-size:16px}#rt th{color:var(--gold);font:900 17px/1.2 "Londrina Solid",Impact,sans-serif;padding:4px 8px}#rt td{padding:5px 8px;border-top:2px solid #fff3;font-variant-numeric:tabular-nums}#rt :first-child{text-align:left}#rt .me td{background:#ffc93c33;font-weight:700}#rb{position:sticky;bottom:0}
+#blind{position:absolute;inset:0;background:#10141c;display:grid;place-content:center;text-align:center;font-size:clamp(22px,4vw,40px);padding:24px}#dead.watch{background:none;align-content:end;padding-bottom:12vh}#dead.watch h2{font-size:30px}
+body.bare #cards,body.bare #tW,body.bare #tT,body.bare #tQ,body.bare #tG,body.prop #cross,body.prop #tB,body.prop #tR,body.prop #tC,body.prop #tP,body.prop #wt{display:none!important}#vl.all{grid-template-columns:1fr}
+/* touch */
+#touch{position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);pointer-events:none}
+#stick{position:absolute;left:18px;bottom:172px;width:112px;height:112px;border-radius:50%;border:4px solid #fffd;box-shadow:0 0 6px #0007,inset 0 0 6px #0005;pointer-events:auto;touch-action:none}
+#stick i{position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;background:#fffe;box-shadow:0 0 6px #0006}
+#touch button{position:absolute;width:var(--w,54px);height:var(--w,54px);min-height:0;padding:0;display:grid;place-content:center;pointer-events:auto;touch-action:none;border-radius:50%;border:2.5px solid #fffd;background:#0003;color:#fff;box-shadow:0 0 6px #0006;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#touch button[hidden]{display:none}#touch button:active,#touch .on{background:#fffd;color:#1d1a22}#touch #tJ{background:#fffd;color:#1d1a22}#touch .hint{background:#ffc93ce6;color:#1d1a22}
+#touch svg,#leg svg{width:calc(var(--w,54px)*.56);height:calc(var(--w,54px)*.56);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 1px #0008)}#touch .on svg,#touch #tJ svg,#touch .hint svg{filter:none}
+#tG b{position:absolute;right:-5px;top:-5px;min-width:20px;height:20px;border-radius:10px;background:#fff;color:#1d1a22;font:900 15px/20px "Londrina Solid",Impact,sans-serif;text-align:center}
+#tA{--w:86px;right:18px;bottom:176px}#tB{--w:60px;right:114px;bottom:170px}#tC{right:114px;bottom:240px}#tP{right:176px;bottom:206px}#tJ{right:34px;bottom:274px}#tE{right:100px;bottom:304px}#tR{--w:48px;right:166px;bottom:272px}#tG{--w:48px;right:36px;bottom:342px}#tQ{--w:50px;left:18px;bottom:300px}#tO{--w:50px;left:80px;bottom:300px}#tW{--w:50px;left:18px;bottom:360px}#touch #tW{color:#ffc93c;border-color:#ffc93c}
+.maps h3{grid-column:1/-1;margin:8px 0 0}.maps .card img{height:auto;aspect-ratio:150/96;object-fit:cover}.maps .card.sel b{color:#1d1a22}#mpx,#mdx{position:sticky;bottom:0;z-index:1}body:has(#mps:not([hidden])) #gear,body:has(#mds:not([hidden])) #gear,body:has(#abt:not([hidden])) #gear,body:has(#res:not([hidden])) #gear{display:none}#title .pick button.alt{background:var(--stone)}.alt{background:var(--stone)}.tag.mine{background:var(--red);color:#fff}#tT{--w:50px;left:80px;bottom:360px}#touch #tT{color:#ff9a7a;border-color:#ff9a7a}
+.touch #tools button{background:#0003;border:2.5px solid #fffd;border-radius:50%}
+#set{background:#16202ef2}#set h3{margin:4px 0 0;font:900 24px/1 "Londrina Solid",Impact,sans-serif;color:var(--gold)}#set p{margin:0;max-width:56ch;font-size:15px}
+#ages button{display:grid;justify-items:center;gap:2px;padding:4px 12px 8px;min-width:88px}#ages img{width:78px;height:52px;object-fit:cover;pointer-events:none}
+#leg{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;max-width:640px;font-size:15px}#leg span{display:flex;align-items:center;gap:6px}#leg i{--w:32px;display:grid;place-content:center;width:32px;height:32px;border:2px solid #fff;border-radius:50%}
+#cam{position:fixed;left:12px;top:12px;width:50px;height:50px;padding:0;background:#3a3440;color:#fff;border-radius:14px;box-shadow:none;display:grid;place-content:center}#cam svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}#cam.on{color:var(--gold)}@media(max-width:640px) and (orientation:portrait){#cam{top:auto;bottom:424px;left:18px}#tools #lv{top:auto;bottom:484px;left:18px}}.touch #tools #cam.on{border-color:var(--gold)}#lv{position:fixed;left:12px;top:72px;width:50px;height:50px;padding:0;background:#3a3440;color:#fff;border-radius:14px;box-shadow:none;display:grid;place-content:center}#lv svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round}#over #ob4{background:var(--red);color:#fff}body:has(#dead:not([hidden])):has(#over[hidden]):has(#set[hidden]) #tools{z-index:4}#gear{position:fixed;right:12px;top:12px;display:flex;align-items:center;gap:8px;font-size:20px;padding:8px 16px;background:var(--stone)}#gear svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+body:has(#set:not([hidden])) #gear{display:none}body:has(#tools:not([hidden])) #gear{right:80px;width:58px;height:58px;padding:0;justify-content:center;background:#3a3440;color:#fff;border-radius:14px;box-shadow:none}body:has(#tools:not([hidden])) #gear span{display:none}body:has(#tools:not([hidden])) #gear svg{width:32px;height:32px}
+body.touch:has(#tools:not([hidden])) #gear{background:#0003;border:2.5px solid #fffd;border-radius:50%}#shop h2,#vs h2{max-width:calc(100vw - 40px)}#shop{padding-top:64px}
+.touch #keys,.touch #side{display:none}
+@media(max-width:1100px){#keys{bottom:auto;top:118px;font-size:12px}#side{bottom:210px}}
+@media(max-width:640px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}#rn b{font-size:26px}#rt{font-size:14px}#rt th{font-size:14px}#rt td,#rt th{padding:4px 5px}.pows{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:repeat(2,minmax(0,1fr))}.card img{height:84px}#top{gap:6px}.lab{font-size:15px}#goal{font-size:18px}.send{width:62px;height:92px}.send img{height:54px}.send span{font-size:14px}#cards{gap:6px}#dead .row{grid-template-columns:repeat(4,minmax(0,1fr))}#dead .card img{height:50px}#dead .card h3{font-size:16px}#keys,#side{display:none}}
+.touch .down #low,.touch .down #goal{display:none}#go{position:sticky;bottom:0;z-index:1}
+@media(max-height:520px){
+ #title{align-content:center;gap:10px;padding:10px}#title svg{width:84px;margin-bottom:-4px}#title .pick{gap:8px}#title .pick button{font-size:17px;padding:7px 12px}#title h1{font-size:60px}#title p{max-width:62ch;font-size:15px;line-height:1.3}
+ .panel{gap:9px;padding:12px}#shop h2,#over h2,#vs h2{font-size:32px}#ss{max-width:80ch;font-size:15px;line-height:1.3}#purse{font-size:20px}.row{gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}.card{padding:6px;font-size:13px;line-height:1.2;gap:2px}.card img{height:58px}.card h3{font-size:18px}.card b{font-size:17px}
+ #vc{font-size:72px}#vs.hall{gap:6px;padding:8px 12px}#vs.hall h2{font-size:26px}#vs.hall #vc{font-size:36px}#vs.hall #vp{max-width:min(42ch,calc(100vw - 300px));font-size:14px;line-height:1.25}#vl div{padding:6px;gap:4px;min-height:60px}#vl h3{font-size:18px}#vl span,#vl button{font-size:16px;padding:5px;min-height:30px}#vq button,#vs.hall #vb{font-size:18px;padding:6px 14px}#vs.hall #vb{position:absolute;left:12px;top:12px}#over{grid-template-columns:auto auto;gap:12px 14px}#over h2,#over p{grid-column:1/-1}
+ #dead .row{display:flex;justify-content:center;width:auto}#dead .card{width:116px}#dead .card img{height:58px}#dead h2{font-size:34px}
+ #top{top:8px;max-width:560px;left:80px;right:124px}.bar{height:22px;border-radius:11px}.bar b{font-size:15px;line-height:17px}.lab{font-size:15px}#goal{top:52px;font-size:17px}#msg{top:24%;font-size:28px}#pz{width:46px;height:46px}#pz::before{height:18px}
+ #low{bottom:6px;gap:3px}#low .bar{width:200px;height:20px}#cards{gap:5px;margin-top:1px}.send{width:50px;height:56px;border-radius:9px;padding-bottom:3px}.send img{top:5px;left:-3px;width:calc(100% + 6px);height:34px}.send i{font-size:13px;padding:2px 6px}.send span{font-size:12px}
+ #keys{display:none}#act{top:54%}#use{font-size:19px}.tag{font-size:14px}
+ #stick{bottom:22px;width:112px;height:112px}
+ #tA{bottom:38px}#tB{bottom:20px}#tC{bottom:88px}#tP{right:178px;bottom:92px}#tJ{bottom:136px}#tE{right:100px;bottom:152px}#tR{right:166px;bottom:156px}#tG{bottom:200px}#tQ{bottom:150px}#tO{bottom:150px}#tW{left:142px;bottom:150px}#tT{left:142px;bottom:92px}
+ .pows{gap:6px;grid-template-columns:repeat(5,minmax(0,1fr))}.pows .card{padding:4px;font-size:11.5px;line-height:1.12;gap:1px}.pows .card h3{font-size:16px}.pows .card b{font-size:15px}.pows svg{width:22px;height:22px}#pow,#trp,#mps{gap:6px;padding:8px 12px}#pow h2,#trp h2,#mps h2{font-size:24px}#ph,#pt,#tph,#tpt{font-size:18px}#px,#tpx,#mpx{font-size:18px;padding:6px 18px}
+ #mds,#res{gap:6px;padding:8px 12px}#mds h2,#res h2{font-size:26px}.modes{grid-template-columns:repeat(4,minmax(0,1fr))}.modes .card{min-height:78px}#mdx,#rb button{font-size:18px;padding:6px 18px}#rn{gap:6px;grid-template-columns:repeat(8,minmax(0,1fr));width:min(800px,calc(100vw - 30px))}#rn div{padding:4px 2px}#rn b{font-size:22px}#rn span{font-size:11.5px}#rt{font-size:14px}#rt td{padding:2px 8px}#rt th{font-size:15px;padding:1px 8px}
+ #ages button{min-width:80px;padding:2px 8px 6px!important}#ages img{width:66px;height:44px}#set{gap:5px}#sb{position:absolute;right:12px;top:12px;font-size:18px;padding:8px 18px}#set h3{font-size:20px}#set p{max-width:90ch;font-size:14px}#set .pick button{font-size:17px;padding:8px 16px}#gear{font-size:17px;padding:4px 12px}body:has(#tools:not([hidden])) #gear{right:68px;width:46px;height:46px;min-height:0}body:has(#tools:not([hidden])) #gear svg{width:26px;height:26px}#shop{padding-top:12px}
+}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="hud" hidden>
+ <div id="hurt"></div>
+ <div id="top">
+  <div><div class="bar" id="ob"><i></i><b></b></div><div class="lab" id="ol">Our castle</div></div>
+  <div><div class="bar" id="eb"><i></i><b></b></div><div class="lab" id="rd"></div></div>
+ </div>
+ <div id="goal" class="lab"></div>
+ <div id="blind" class="big" hidden></div><div id="scope" hidden></div><div id="cross" hidden></div><div id="msg" class="big"></div><div id="nums"></div>
+ <div class="tag" id="kT" hidden></div><div class="tag" id="kU" hidden></div><div class="tag" id="kH" hidden></div><div class="tag" id="kF" hidden>Your friend</div>
+ <div id="act"><div id="use" class="lab"></div><div class="bar" id="grab" hidden><i></i></div></div>
+ <div id="side"><span class="lab" id="gold"></span><span class="lab" id="ord"></span><span class="lab" id="wt"></span></div>
+ <div id="low"><div class="lab" id="cov" hidden>In cover</div><div class="lab" id="buf"></div><div class="lab" id="s0"></div><div class="bar" id="hp"><i></i><b></b></div><div id="cards"></div></div>
+ <div id="keys">WASD move · Shift run · Space jump<br>Left click attack · Right click block<br>1 to 5 cards · E use or grab · Q sword or bow<br>Z attack · X guard king · C follow me</div>
+</div>
+<div id="touch" hidden><div id="stick"><i></i></div><button id="tC"></button><button id="tP"></button><button id="tA">Attack</button><button id="tB">Block</button><button id="tJ">Jump</button><button id="tE">Use</button><button id="tQ">Swap</button><button id="tO">Army</button><button id="tW">Powers</button><button id="tT">Traps</button><button id="tR">Reload</button><button id="tG">Bomb</button></div>
+<div id="tools" hidden><button id="cam" aria-label="See yourself from behind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/></svg></button><button id="lv" aria-label="Leave the game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H4v18h9M9 12h12M16.500 7.500 21 12l-4.500 4.500"/></svg></button><button id="pz" aria-label="Pause"></button></div>
+<section class="panel" id="title">
+ <div><svg viewBox="0 0 120 110" fill="#fff" aria-hidden="true"><path d="M4 106q56-8 112 0zM22 104V62l-4-3v-8h4l6-19 6 19h4v8l-3 3v8h8V48l-4-4v-8h4l0-6 13-30 1 0 13 30v6h4v8l-4 4v22h8v-8l-3-3v-8h4l6-19 6 19h4v8l-4 3v42H72V90q-9-15-18 0v14z"/></svg>
+ <h1>AGE BLASTERS</h1></div>
+ <p id="tp">Break their gate, fight your way inside and capture their king upstairs. Then keep him locked up when they come back for him.</p>
+ <button id="play">Loading…</button>
+ <div class="pick"><button id="md" class="alt">Game modes</button><button id="mt" class="alt">Choose a map</button><button id="fr" class="alt">Play with friends</button><button id="ab" class="alt">About the game</button></div>
+</section>
+<section class="panel" id="shop" hidden><h2 id="sh"></h2><p id="ss"></p><p class="big" id="purse"></p><button id="mpb" class="alt"></button><div class="row" id="cls"></div><div class="row" id="ups"></div><h3 id="pt" class="big"></h3><div class="pows" id="pw"></div><h3 id="tpt" class="big"></h3><div class="pows" id="tpw"></div><div class="pick"><button data-place="field">Start on the battlefield</button><button data-place="castle">Start inside our castle</button></div><button id="go"></button><button id="sl" class="alt">Leave the game</button></section>
+<section class="panel" id="dead" hidden><h2 id="dt"></h2><div class="row" id="dc"></div><div class="pick"><button data-place="field">Start on the battlefield</button><button data-place="castle">Start inside our castle</button></div></section>
+<section class="panel" id="vs" hidden><h2 id="vh"></h2><p id="vp" role="status"></p><p class="big" id="vc" hidden></p>
+ <label id="vnl">Your name <input id="vn" maxlength="12" autocomplete="off" spellcheck="false" placeholder="Player"></label>
+ <button id="vm">Make a room</button>
+ <form id="vj"><label for="vi">Or type your friend's code</label><div><input id="vi" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE"><button>Join</button></div></form>
+ <div id="vl" hidden></div><div id="vq" hidden><button id="vo" class="alt">Game: Big battle</button><button id="vg">Start the battle</button><button id="vmp" class="alt">Choose a map</button><button id="vt">Change team</button><button id="vk" class="alt">Send invite link</button></div>
+ <button id="vb" class="alt">Back</button></section>
+<section class="panel" id="over" hidden><h2 id="oh">Paused</h2><p id="op">The battle is waiting for you.</p><button id="ob1">Keep fighting</button><button id="ob4">Leave the game</button><button id="ob2">Change my plan</button><button id="ob3">Settings</button><button id="snd">Sound on</button></section>
+<section class="panel" id="pow" hidden><h2>Powerups</h2><p class="big" id="ph"></p><div class="pows" id="pc"></div><button id="px" class="alt">Back to the battle</button></section>
+<section class="panel" id="trp" hidden><h2>Traps</h2><p class="big" id="tph"></p><div class="pows" id="tpc"></div><button id="tpx" class="alt">Back to the battle</button></section>
+<section class="panel" id="mps" hidden><h2>Choose a map</h2><div class="pows maps" id="mpc"></div><button id="mpx" class="alt">Back</button></section>
+<section class="panel" id="abt" hidden><h2>About Age Blasters</h2>
+<p>Age Blasters is a free 3D battle game that runs in your browser. There is nothing to download and you don't need an account.</p>
+<p>Break the enemy gate, climb the stairs, grab their king and carry him home. Fight as cavemen, knights, pirates, modern soldiers or robots, each with their own weapons.</p>
+<p>There are 25 maps and 10 game modes besides the big battle: 1 against 1, 2 against 2, everyone for themselves, gun game, one shot, survive the waves, hide and seek, last one standing, tournament and ranked.</p>
+<p>Play alone against the computer, or make a room and send the link to up to 5 friends. It works on a laptop with keyboard and mouse, and on an Android phone with touch buttons.</p>
+<button id="abx" class="alt">Back</button></section>
+<section class="panel" id="mds" hidden><h2>Choose a game</h2><div class="pows modes" id="mdc"></div><button id="mdx" class="alt">Back</button></section>
+<section class="panel" id="res" hidden><h2 id="rh"></h2><p id="rp"></p><div id="rn"></div><div id="rw"><table id="rt"></table></div><div class="pick" id="rb"><button id="ra">Play again</button><button id="rc">Continue</button></div></section>
+<section class="panel" id="set" hidden><h2>Settings</h2>
+ <h3>Controls</h3><div class="pick"><button data-ctl="phone">Phone: touch buttons</button><button data-ctl="laptop">Laptop: keys and mouse</button></div><div id="leg"></div>
+ <h3>Camera</h3><div class="pick"><button data-view="first">First person</button><button data-view="third">Third person</button></div>
+ <h3>Weapons</h3><div class="pick"><button data-arms="normal">Normal</button><button data-arms="crazy">Crazy</button></div><p id="art"></p>
+ <h3>Evolution</h3><div class="pick" id="ages"></div><p id="evt"></p>
+ <button id="sb">Done</button></section>
+<button id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.200"/><path d="M10 2.500h4l.6 2.900 2 1.100 2.800-1 2 3.500-2.200 1.900v2.200l2.200 1.900-2 3.500-2.800-1-2 1.100-.6 2.900h-4l-.6-2.900-2-1.100-2.800 1-2-3.500 2.200-1.900v-2.200L2.600 9l2-3.500 2.800 1 2-1.100z"/></svg><span>Settings</span></button>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="models.js?v=23"></script>
+<script src="ages.js?v=23"></script>
+<script src="powers.js?v=23"></script>
+<script src="maps.js?v=23"></script>
+<script src="goals.js?v=23"></script>
+<script src="modes.js?v=23"></script>
+<script src="traps.js?v=23"></script>
+<script src="game.js?v=23"></script>
+<script src="versus.js?v=23"></script>
+</body></html>
