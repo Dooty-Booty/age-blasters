@@ -69,7 +69,7 @@ body.aim,body.aim *{cursor:none!important}body.aim #tools *,body.aim #gear,body.
 .card:hover{background:#fff3cf}.card h3{font-size:22px}
 .card img{width:100%;height:104px;object-fit:contain;background:#7cc05a;border-radius:8px;border:2px solid var(--ink)}
 .card span{flex:1}.card b{font:900 20px/1.2 "Londrina Solid",sans-serif;color:#234f97}
-.card em,#abe em{font:600 13px/1.2 Fredoka,sans-serif}.card .good{color:#1f6b34}.card .bad{color:#a32b1c}#abe{display:grid;gap:8px;width:min(720px,100%)}#abe div{display:grid;grid-template-columns:1fr 1.5fr 1.7fr;gap:10px;text-align:left}#abe .good{color:#8fe39a}#abe .bad{color:#ffab9a}@media(min-width:641px){.row.five{grid-template-columns:repeat(5,minmax(0,1fr))!important}}#dead .row.five{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.card em,#abe em{font:600 13px/1.2 Fredoka,sans-serif}.card .good{color:#1f6b34}.card .bad{color:#a32b1c}#abe{display:grid;gap:8px;width:min(720px,100%)}#abe h3{margin:10px 0 0;font:900 24px/1 "Londrina Solid",sans-serif;color:var(--gold)}#abe img{width:72px;height:48px;object-fit:cover;border-radius:8px;border:2px solid var(--ink);background:#7cc05a}#abe div{display:grid;grid-template-columns:72px 1fr 1.5fr 1.7fr;align-items:center;gap:10px;text-align:left}#abe .good{color:#8fe39a}#abe .bad{color:#ffab9a}@media(min-width:641px){.row.five{grid-template-columns:repeat(5,minmax(0,1fr))!important}}#dead .row.five{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 .card.sel{background:var(--gold)}.card:disabled{cursor:default;opacity:.62}
 .pows{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;width:min(860px,100%)}.pows .card{padding:8px 6px;font-size:13px;line-height:1.2;gap:3px}.pows .card h3{font-size:19px}.pows .card b{font-size:17px}.pows svg{width:34px;height:34px;fill:none;stroke:#7a4fc0;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#pow,#trp,#mps{background:#16202ee6}#mds,#res,#abt{background:#16202ef7}#abt p{margin:0;max-width:60ch}#ph,#tph{margin:0;font-size:24px;color:var(--gold)}#pt,#tpt{font-size:24px;color:var(--gold);margin:4px 0 0}#buf{color:var(--gold)}#purse{font-size:26px;color:var(--gold);margin:0}
 #dead{align-content:center;pointer-events:none;background:#30101055}
@@ -118,7 +118,7 @@ body.touch:has(#tools:not([hidden])) #gear{background:#0003;border:2.5px solid #
  #mds,#res{gap:6px;padding:8px 12px}#mds h2,#res h2{font-size:26px}.modes{grid-template-columns:repeat(4,minmax(0,1fr))}.modes .card{min-height:78px}#mdx,#rb button{font-size:18px;padding:6px 18px}#rn{gap:6px;grid-template-columns:repeat(8,minmax(0,1fr));width:min(800px,calc(100vw - 30px))}#rn div{padding:4px 2px}#rn b{font-size:22px}#rn span{font-size:11.5px}#rt{font-size:14px}#rt td{padding:2px 8px}#rt th{font-size:15px;padding:1px 8px}
  #ages button{min-width:80px;padding:2px 8px 6px!important}#ages img{width:66px;height:44px}#set{gap:5px}#sb{position:absolute;right:12px;top:12px;font-size:18px;padding:8px 18px}#set h3{font-size:20px}#set p{max-width:90ch;font-size:14px}#set .pick button{font-size:17px;padding:8px 16px}#gear{font-size:17px;padding:4px 12px}body:has(#tools:not([hidden])) #gear{right:68px;width:46px;height:46px;min-height:0}body:has(#tools:not([hidden])) #gear svg{width:26px;height:26px}#shop{padding-top:12px}
 }
-@media(max-width:640px) and (orientation:portrait){body:has(#dead:not([hidden])) #tools #cam{display:none}body:has(#dead:not([hidden])) #tools #lv{top:96px;bottom:auto}}@media(max-width:640px){#cards.six .send{width:53px}#cards.six{gap:4px}#abe div{grid-template-columns:1fr;gap:0;text-align:center}#dead .row.five{gap:5px}#dead .five .card h3{font-size:13px}}
+@media(max-width:640px) and (orientation:portrait){body:has(#dead:not([hidden])) #tools #cam{display:none}body:has(#dead:not([hidden])) #tools #lv{top:96px;bottom:auto}}@media(max-width:640px){#cards.six .send{width:53px}#cards.six .send span{font-size:12px}#cards.six{gap:4px}#abe div{grid-template-columns:72px 1fr;gap:0 10px}#abe img{grid-row:1/4}#dead .row.five{gap:5px}#dead .five .card h3{font-size:13px}}
 @media(max-height:520px){.card em,#abe em{font-size:11.5px;line-height:1.1}#abe{gap:3px}}
 </style></head><body>
 <canvas id="c"></canvas>
@@ -162,7 +162,7 @@ body.touch:has(#tools:not([hidden])) #gear{background:#0003;border:2.5px solid #
 <p>Break the enemy gate, climb the stairs, grab their king and carry him home. Every fighter has a strength and a weakness. Fight as cavemen, knights, pirates, modern soldiers or robots, each with their own weapons.</p>
 <p>There are 25 maps and 10 game modes besides the big battle: 1 against 1, 2 against 2, everyone for themselves, gun game, one shot, survive the waves, hide and seek, last one standing, tournament and ranked.</p>
 <p>Play alone against the computer, or make a room and send the link to up to 5 friends. It works on a laptop with keyboard and mouse, and on an Android phone with touch buttons.</p>
-<h3 id="abh" class="big"></h3><div id="abe"></div>
+<h3 class="big">Strengths and weaknesses</h3><div id="abe"></div>
 <button id="abx" class="alt">Back</button></section>
 <section class="panel" id="mds" hidden><h2>Choose a game</h2><div class="pows modes" id="mdc"></div><button id="mdx" class="alt">Back</button></section>
 <section class="panel" id="res" hidden><h2 id="rh"></h2><p id="rp"></p><div id="rn"></div><div id="rw"><table id="rt"></table></div><div class="pick" id="rb"><button id="ra">Play again</button><button id="rc">Continue</button></div></section>
@@ -174,13 +174,13 @@ body.touch:has(#tools:not([hidden])) #gear{background:#0003;border:2.5px solid #
  <button id="sb">Done</button></section>
 <button id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.200"/><path d="M10 2.500h4l.6 2.900 2 1.100 2.800-1 2 3.500-2.200 1.900v2.200l2.200 1.900-2 3.500-2.800-1-2 1.100-.6 2.900h-4l-.6-2.900-2-1.100-2.800 1-2-3.500 2.200-1.900v-2.200L2.600 9l2-3.500 2.800 1 2-1.100z"/></svg><span>Settings</span></button>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="models.js?v=24"></script>
-<script src="ages.js?v=24"></script>
-<script src="powers.js?v=24"></script>
-<script src="maps.js?v=24"></script>
-<script src="goals.js?v=24"></script>
-<script src="modes.js?v=24"></script>
-<script src="traps.js?v=24"></script>
-<script src="game.js?v=24"></script>
-<script src="versus.js?v=24"></script>
+<script src="models.js?v=25"></script>
+<script src="ages.js?v=25"></script>
+<script src="powers.js?v=25"></script>
+<script src="maps.js?v=25"></script>
+<script src="goals.js?v=25"></script>
+<script src="modes.js?v=25"></script>
+<script src="traps.js?v=25"></script>
+<script src="game.js?v=25"></script>
+<script src="versus.js?v=25"></script>
 </body></html>

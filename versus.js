@@ -96,7 +96,7 @@ async function enter(code, role, live, note) {
   try { return await api.join('castle-' + code.toLowerCase()); } catch (e) { throw Error(e?.code === 'not_permitted' || e?.code === 'not_granted' ? "You can't join rooms on this page. Ask the owner to share the game with you, and make sure you are signed in." : 'Could not connect. Try again in a moment.'); }
 }
 function begin(role, code, net) { vs = { role, code, net, on: false, side: 'us', guests: new Map(), list: [], me: null, ev: '', crz: false, crazy: false, map: 'valley', mpp: 'valley', mode: '', mdp: '', msg: '', sw: 0, life: 0, score: { us: 0, them: 0 }, n: 0, t: 0, sendT: 0, tick: 0, seq: 0, out: [], sent: 0, fx: [], fxSeq: 0, fxGot: 0, orders: { us: 'attack', them: 'attack' }, lead: {}, who: new Map(), menu: false, seen: 0, last: null, won: '', zs: [], zq: 0, zGot: 0, sh: [], shq: 0, shGot: 0 }; }
-const others = role => vs.net.peers().filter(p => !p.sameTab && p.kind !== 'agent' && p.presence?.s?.v === 12 && p.presence.s.role === role), myPeer = () => vs.net.peers().find(p => p.sameTab)?.peer;
+const others = role => vs.net.peers().filter(p => !p.sameTab && p.kind !== 'agent' && p.presence?.s?.v === 13 && p.presence.s.role === role), myPeer = () => vs.net.peers().find(p => p.sameTab)?.peer;
 function keepName() { opt.name = cleanName($('vn').value, ''); $('vn').value = opt.name; keepOpt(); }
 async function makeRoom() {
   keepName(); const me = ++trying, code = Array.from({ length: 5 }, () => pick(CODE)).join(''); room2('Making a room…', '');
@@ -138,10 +138,10 @@ const flagsA = u => (u.flee > 0 ? 1 : 0) | (u.crouch > .5 ? 2 : 0) | (u.grab > 0
 // ice, chicken, giant, invisible and gold shield, then the special weapon in hand
 const flagsC = u => (on(u, 'ice') ? 1 : 0) | (on(u, 'chick') ? 2 : 0) | (on(u, 'giant') ? 4 : 0) | (on(u, 'unseen') ? 8 : 0) | (on(u, 'shield') ? 16 : 0) | (u.bike ? 32 : 0), flagsD = u => (u.tool || 0) | (on(u, 'burn') ? 4 : 0) | (SPELLS.findIndex(k => on(u, k)) + 1) * 8; // then one trick that is working on them
 function noteShow(kind, a, b, slot = 0) { vs.sh.push([++vs.shq, vs.t, SHOWS.indexOf(kind), encPos(a) + encPos(b), slot]); if (vs.sh.length > 40) vs.sh.shift(); }
-const kindAt = (str, i) => { const k = KINDS[dec(str, i + 2, 1) & 3]; return k === 'horse' && dec(str, i + 14, 1) & 32 && kit().bike ? 'bike' : k; }; // the motorcycle is a rider with a mark
+const kindAt = (str, i) => { const k = KINDS[dec(str, i + 2, 1) & 3]; return k === 'horse' && dec(str, i + 14, 1) & 32 ? 'bike' : k; }; // the motorcycle is a rider with a mark
 const packUnit = u => enc(u.id, 2) + enc(KINDS.indexOf(u.type) | (u.team === 'us' ? 4 : 0) | (u.elite ? 8 : 0) | (u.era === 'mod' ? 16 : 0) | (u.boss ? 32 : 0), 1) + encPos(u.pos) + encYaw(u.yaw) + enc(u.hp / u.max * 63 + .49, 1) + enc(flagsA(u), 1) + enc(flagsB(u), 1) + enc(flagsC(u), 1) + enc(flagsD(u), 1);
 function netPut() {
-  const h = vs.role === 'h', s = { v: 12, role: vs.role, q: ++vs.tick, n: vs.n }, G2 = [...vs.guests.values()];
+  const h = vs.role === 'h', s = { v: 13, role: vs.role, q: ++vs.tick, n: vs.n }, G2 = [...vs.guests.values()];
   if (h) { s.on = vs.on ? 1 : 0; s.ev = vs.on ? vs.evo : opt.evo; s.cz = (vs.on ? vs.crazy : opt.crazy) ? 1 : 0; s.mp = vs.on ? vs.map : opt.map; s.md = vs.on ? vs.mode : isMode(opt.mode) ? opt.mode : ''; s.l = players().map(p => [p.peer, p.name, SIDES.indexOf(p.team), p.slot]); s.sc = [vs.score.us, vs.score.them]; s.a = Object.fromEntries(G2.map(p => [p.slot, p.got])); } else { s.nm = myName(''); s.sw = vs.sw; }
   if (vs.on) { s.x = packShots(); vs.sh = vs.sh.filter(e => vs.t - e[1] < .5); if (vs.sh.length) s.h = vs.sh.map(e => [e[0], e[2], e[3], e[4]]);
     if (!h) { s.o = order; s.e = vs.out.slice(0, 40); vs.sent = vs.seq; if (player) s.p = [player.life, packUnit(player)]; }
@@ -191,7 +191,7 @@ function guestDid(p, [, kind, a, b, c, head, up2, d]) {
   else if (kind === 'o') { const r = tally.get(p.slot); if (r) r.prop = (r.prop + 1) % propKinds().length; }
   else if (kind === 'w') { if (up && !one()) callGuards(f); }
   else if (kind === 'p') { if (up) f.hp = Math.min(f.max, f.hp + HEAL); }
-  else if (kind === 'c') { const t = CARDS[num(a, 0, 5)]?.k; if (t === 'heal') { if (up) f.hp = Math.min(f.max, f.hp + HEAL); } else if (t && hasCard(CARDS[a]) && !one() && alive(p.team).length < 18) { const u = spawn(p.team, t, t === 'cannon' ? { at: W(forts[p.team], rand(-8, 8), 5) } : {}); smoke(u.pos.clone().setY(.6), 6, .6); } }
+  else if (kind === 'c') { const t = CARDS[num(a, 0, 5)]?.k; if (t === 'heal') { if (up) f.hp = Math.min(f.max, f.hp + HEAL); } else if (t && !one() && alive(p.team).length < 18) { const u = spawn(p.team, t, t === 'cannon' ? { at: W(forts[p.team], rand(-8, 8), 5) } : {}); smoke(u.pos.clone().setY(.6), 6, .6); } }
 }
 function fromHost(s) {
   const n = num(s.n, 0, 1e6), id0 = myPeer(); vs.list = (Array.isArray(s.l) ? s.l : []).slice(0, MAX + 1).map(e => ({ peer: e?.[0], name: cleanName(e?.[1], 'Player'), team: SIDES[e?.[2]] || 'us', slot: num(e?.[3], 0, MAX) })); const me = vs.list.find(p => p.peer === id0); vs.full = !me && vs.list.length > MAX; if (!me) return; vs.me = me; vs.ev = s.ev; vs.crz = !!s.cz; vs.mpp = s.mp; vs.mdp = isMode(s.md) ? s.md : ''; if (Array.isArray(s.sc)) vs.score = { us: num(s.sc[0], 0, 999), them: num(s.sc[1], 0, 999) };

@@ -181,15 +181,15 @@ function makeFighter(team, type, hero, era) {
   m.legR = skin(rider, S.legR ? 'legR' : 'leg', 'leg' + mk, leg, -.18, .58, 0); m.legL = skin(rider, 'leg', 'leg' + mk, leg, .18, .58, 0);
   if (mod) {
     if (type === 'soldier') m.sword = skin(m.body, 'm16', 'm16', m16Parts, -.16, 1.13, .52); if (type === 'archer') m.sword = skin(m.body, 'sniper', 'sniper', sniperParts, -.16, 1.2, .5); if (m.sword) m.sword.scale.setScalar(1.15);
-    if (bike) { m.bike = true; m.jeep = add(root, 'bike' + team, () => bikeParts(team)); m.tyres = [1, -1].map(z => add(m.jeep, 'bikeTyre', bikeTyreParts, 0, .42, z * 1.02)); rider.position.set(0, .4, -.42); }
-    else if (type === 'horse') { m.jeep = skin(root, 'jeep', 'jeep' + team, () => jeepParts(team)); m.tyres = [[-.75, 1.05], [.75, 1.05], [-.75, -1.05], [.75, -1.05]].map(p => skin(m.jeep, 'tyre', 'tyre', tyreParts, p[0], .42, p[1])); if (S.still) m.tyres = null; rider.position.set(0, .62, -.35); }
+    if (type === 'horse' && !bike) { m.jeep = skin(root, 'jeep', 'jeep' + team, () => jeepParts(team)); m.tyres = [[-.75, 1.05], [.75, 1.05], [-.75, -1.05], [.75, -1.05]].map(p => skin(m.jeep, 'tyre', 'tyre', tyreParts, p[0], .42, p[1])); if (S.still) m.tyres = null; rider.position.set(0, .62, -.35); }
     if (type === 'cannon') { m.tank = skin(root, 'tank', 'tank' + team, () => tankParts(team)); m.turret = skin(root, 'turret', 'turret' + team, () => turretParts(team), 0, 1.3, 0); m.barrel = skin(m.turret, 'gunBarrel', 'tankgun', gunBarrelParts, 0, .32, .9); m.turret.add(rider); rider.position.set(-.3, -.55, -.3); }
   } else if (type === 'archer') { m.bow = skin(m.armL, 'bow', 'bow', bowParts, 0, -.52, .05); m.bow.rotation.x = PI / 2; }
   else if (type !== 'cannon' && type !== 'king') {
     m.sword = skin(m.armR, 'sword', 'sword', swordParts, 0, -.5, 0);
     m.shield = skin(m.armL, 'shield', 'shield' + team, () => shieldParts(team), .1, -.4, .14);
   }
-  if (type === 'horse' && !mod) {
+  if (bike) { m.bike = true; m.jeep = skin(root, 'bike', 'bike' + team, () => bikeParts(team)); m.tyres = [1, -1].map(z => skin(m.jeep, 'bikeTyre', 'bikeTyre', bikeTyreParts, 0, .42, z * 1.02)); rider.position.set(0, .4, -.42); }
+  if (type === 'horse' && !mod && !bike) {
     m.horse = group(); root.add(m.horse); skin(m.horse, 'horse', 'horse' + team, () => horseParts(team)); rider.position.y = 1.05;
     m.hoofs = (S.feet || [[-.27, .62], [.27, .62], [-.27, -.6], [.27, -.6]]).map(p => skin(m.horse, 'hoof', 'hoof' + team, () => hoofParts(team), p[0], .78, p[1]));
   }
