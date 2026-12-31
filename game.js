@@ -7,7 +7,7 @@ const turn = (a, b, t) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * Mat
 const flat = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, isPhone = matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0 && !matchMedia('(any-pointer:fine)').matches || /[?&]touch/.test(location.search);
 // What the player picked in Settings: ctl is '' (guess), 'phone' or 'laptop'; evo is one of AGES (see ages.js).
-const opt = { ctl: '', evo: 'mod', name: '', crazy: false, map: 'valley', view: 'first', mode: '' }; try { Object.assign(opt, JSON.parse(localStorage.getItem('castle-war-settings'))); } catch {} if (!isAge(opt.evo)) opt.evo = 'mod'; if (!isMap(opt.map)) opt.map = 'valley';
+const opt = { ctl: '', evo: 'mod', name: '', crazy: false, map: 'valley', view: 'first', mode: '', level: 'medium' }; try { Object.assign(opt, JSON.parse(localStorage.getItem('castle-war-settings'))); } catch {} if (!isAge(opt.evo)) opt.evo = 'mod'; if (!isMap(opt.map)) opt.map = 'valley';
 let touch = opt.ctl ? opt.ctl === 'phone' : isPhone; document.body.classList.toggle('touch', touch);
 
 const CLASSES = {
@@ -163,7 +163,7 @@ const gunOf = (u, type) => isGun(u) ? (crazy() && u.look === 'robot' ? LASERS : 
 function setType(u, type) { // turns a fighter into another job without losing health
   u.bike = type === 'bike'; if (type === 'bike') type = 'horse'; if (u.root) scene.remove(u.root); const f = makeFighter(u.team, u.bike ? 'bike' : type, u.elite || u.friend || u.bot, u.look); Object.assign(u, f, { type, tool: null, c: u.bike ? BIKE : (isGun(u) ? MODERN : CLASSES)[type], atk: null, white: null, anchor: null, perch: null, since: time, gun: gunOf(u, type), reload: 0 }); scene.add(u.root); if (u.elite) u.root.scale.setScalar(1.18);
   u.ammo = u.gun ? u.gun[3] : 0; if (u.m.sword) u.m.sword.visible = u.armed; if (type === 'cannon' && !isGun(u)) u.anchor = u.pos.clone();
-  u.speed = u.hero ? u.c.speed * (1 + .07 * save.up.boots) : { soldier: 4, archer: 4, horse: u.bike ? 9 : 7.5, cannon: isGun(u) ? 2.6 : 1.9 }[type] * (u.bot ? 1.3 : 1) * rand(.92, 1.08); u.speed *= armOf(u).speed || 1;
+  u.speed = u.hero ? u.c.speed * (1 + .07 * save.up.boots) : { soldier: 4, archer: 4, horse: u.bike ? 9 : 7.5, cannon: isGun(u) ? 2.6 : 1.9 }[type] * (u.bot ? 1.3 : 1) * lv(u).speed * rand(.92, 1.08); u.speed *= armOf(u).speed || 1;
   if (u.hero) ghost(u, true); u.root.position.copy(u.pos); u.root.rotation.y = u.yaw;
 }
 function takePerch(u) { const f = forts[u.team], t = TOWERS.find(t => !units.some(o => o !== u && !o.dead && o.perch?.t === t && o.team === u.team)); if (!t) return false; const p = W(f, t[0], t[1]); u.perch = { t, x: p.x, z: p.z, y: t[2], r: t[3] }; u.pos.copy(W(f, t[0], t[1] + t[3] - .6)).setY(t[2]); u.yaw = f.s > 0 ? PI : 0; return true; }
@@ -183,7 +183,7 @@ function setLow(n) { const u = player; if (state !== 'play' || !u || u.dead || p
 function ghost(u, on) { u.ghost = on; u.rider.traverse(o => { if (!o.isMesh) return; if (o.material === inkMat) o.visible = !on; else o.material = on ? ghostMat : mat; }); }
 let uid = 0;
 function spawn(team, type, o = {}) {
-  const f = forts[team], want0 = o.era || eraOf(team), era = want0 === 'old' && lookFor('old') === 'droid' && type !== 'soldier' ? 'mod' : want0, hp = o.hero || o.friend || o.bot ? PLAYER_HP : (type === 'horse' ? 75 : type === 'bike' ? 60 : type === 'archer' ? 38 : type === 'cannon' && era === 'mod' ? 190 : 50) * (o.elite ? 2.3 : 1) * (team === 'them' ? power() : 1 + .1 * save.up.army);
+  const f = forts[team], want0 = o.era || eraOf(team), era = want0 === 'old' && lookFor('old') === 'droid' && type !== 'soldier' ? 'mod' : want0, hp = o.hero || o.friend || o.bot ? PLAYER_HP : (type === 'horse' ? 75 : type === 'bike' ? 60 : type === 'archer' ? 38 : type === 'cannon' && era === 'mod' ? 190 : 50) * lv({ team, ...o }).hp * (o.elite ? 2.3 : 1) * (team === 'them' ? power() : 1 + .1 * save.up.army);
   const u = { team, era, look: lookFor(era), id: o.id ?? (uid = uid % 4000 + 1), friend: o.friend, bot: o.bot, slot: o.slot, puppet: o.puppet, elite: o.elite, post: o.post, hero: o.hero, guard: o.guard, hp, max: hp, pos: o.at || W(f, rand(-7, 7), o.guard ? rand(-20, -9) : 1.4), vel: V(), push: V(), yaw: f.s > 0 ? PI : 0, vy: 0, cd: o.hero ? 0 : rand(0, .6), walk: rand(0, 6), armed: true, stun: 0, flash: 0, safe: o.hero || o.friend || o.bot ? 2 : 0, combo: 0, spd: 0, lane: rand(-7, 7), calmT: 0,
     brave: Math.random(), side: Math.random() < .5 ? -1 : 1, sideT: 0, flee: 0, guardT: 0, grab: 0 };
   u.pos.y = ground(u.pos); setType(u, type); if (type === 'archer' && isGun(u) && !o.guard && !o.puppet && !o.friend && !o.bot && (o.foot || !takePerch(u) && !o.hero)) setType(u, o.foot ? 'archer' : 'soldier'); u.bar = group(); const bg = new T.Mesh(barG, barBg); bg.scale.set(1.1, 1.7, 1); u.fill = new T.Mesh(barG, barFg[team]); u.fill.position.z = .01; u.bar.add(bg, u.fill); u.bar.visible = false; scene.add(u.bar);
@@ -295,7 +295,17 @@ const place3 = p => { const t = zone(p); return t === 'field' ? t : t + room(loc
 
 // ---------- attacking ----------
 const nearGate = (u, reach) => { const f = forts[other(u.team)], L = loc(f, u.pos); return kingMap() && !f.open && !u.perch && L.z < reach && L.z > 0 && Math.abs(L.x) < 14 && fwd(u.yaw).z * f.s > .25 ? f : null; };
-const might = u => (u.giant > time ? 2 : 1) * (u.boss ? 1.7 : 1) * (u.small > time ? .5 : 1) * (u.elite ? 1.45 : 1) * (u.bot ? botMight() : 1) * (u.hero ? 1 + .2 * save.up.sword : u.team === 'them' ? power() : 1 + .15 * save.up.army);
+// How good the computer is. dmg, hp and speed multiply; miss: how far their shots go wide; wait: the time between attacks and new soldiers; block: how much more often they block or dodge; more: extra soldiers at once
+const BOT_LV = {
+  easy: { name: 'Easy', text: 'They hit softer, miss more, wait longer between attacks, and there are fewer of them.', dmg: .55, hp: .75, speed: .9, miss: 2.2, wait: 1.5, block: -.2, more: -2 },
+  medium: { name: 'Medium', text: 'The usual bots.', dmg: 1, hp: 1, speed: 1, miss: 1, wait: 1, block: 0, more: 0 },
+  hard: { name: 'Hard', text: 'They hit harder, aim better, attack more often, block more, and there are more of them.', dmg: 1.3, hp: 1.25, speed: 1.08, miss: .65, wait: .78, block: .15, more: 1 },
+  super: { name: 'Super hard', text: 'They hit very hard, hardly miss, attack all the time, and there are a lot of them. Good luck!', dmg: 1.5, hp: 1.5, speed: 1.15, miss: .5, wait: .65, block: .3, more: 2 },
+};
+const botLevel = () => mode() !== 'rank' && Object.hasOwn(BOT_LV, opt.level) ? opt.level : 'medium'; // ranked games have their own strength
+// Alone, the level is for your enemies and your own soldiers stay the same. With friends both armies get it, so it stays fair.
+const lv = u => u.hero || u.friend || u.team === 'us' && !(duel() && !isFlat(mode())) && mode() !== 'hide' ? BOT_LV.medium : BOT_LV[botLevel()];
+const might = u => (u.giant > time ? 2 : 1) * (u.boss ? 1.7 : 1) * (u.small > time ? .5 : 1) * (u.elite ? 1.45 : 1) * (u.bot ? botMight() : 1) * lv(u).dmg * (u.hero ? 1 + .2 * save.up.sword : u.team === 'them' ? power() : 1 + .15 * save.up.army);
 // your blade only hits what you point at: it goes where the dot in the middle looks, and is about as wide as a real swing
 function bladeOn(e, u, reach, punch) { const m = e.c.r + (punch ? .2 : .36) + (touch ? .12 : 0), up = u.type === 'horse' ? 1.7 : third() ? .75 : .35, c = Math.cos(camPitch), x = Math.sin(camYaw) * c, z = Math.cos(camYaw) * c, y = Math.sin(camPitch), y0 = u.pos.y + eye;
   for (let t = 0; t <= reach + e.c.r * .6; t += .12) if (Math.hypot(u.pos.x + x * t - e.pos.x, u.pos.z + z * t - e.pos.z) < m && y0 + y * t > e.pos.y - up && y0 + y * t < e.pos.y + tall(e) + up) return true; return false; }
@@ -309,7 +319,8 @@ function strike(u) {
   const gem = !hit && gemNear(u, reach + .8); if (gem && fwd(u.yaw).dot(gem.p.clone().sub(u.pos).setY(0).normalize()) > .4) return smash(gem, base * k * rush, u, gem.p.clone().setY(gem.p.y + 1.6));
   if (!hit && nearGate(u, reach)) hitGate(other(u.team), u.hero ? (punch ? 2 : u.c.castle * (A.cd || 1) * (A.gate || 1)) * k : u.team === 'us' ? 1.3 * k : 1.3, u, u.pos.clone().add(fwd(u.yaw, 1.4)).add(V(0, 1.4, 0)));
 }
-function attack(u) {
+function attack(u) { const was = u.cd; tryHit(u); if (!u.hero && u.cd > was) u.cd *= lv(u).wait; }
+function tryHit(u) {
   if (u.cd > 0 || u.atk || u.stun > 0 || u.dead || u.reload > 0 || on(u, 'ice') || on(u, 'chick') || stuck(u)) return; if (propped(u)) return u.hero ? nextProp() : undefined; const h = u.hero; if (u.tool) return h ? useTool(u) : undefined;
   if (u.gun && (u.armed || !u.m.sword)) return pull(u);
   const slow = u.armed || u.type === 'cannon' ? armOf(u).cd || 1 : 1;
@@ -326,7 +337,7 @@ function reload(u) { if (!u.gun || u.reload > 0 || u.ammo === u.gun[3] || u.type
 const voice = u => u.look === 'robot' ? (u.type === 'archer' ? 'beam' : 'laser') : u.look === 'cave' ? 'swing' : u.type === 'archer' ? (isGun(u) ? 'snipe' : u.look === 'pirate' ? 'pistol' : 'bow') : 'shot'; // what it sounds like
 function fire(u) {
   const big = u.type === 'cannon', h = u.hero, d = V(), from = h && !big ? muzzleAt(.8) : u.pos.clone().add(fwd(u.yaw, big ? 4 : u.type === 'horse' ? .6 : 1.2)).add(V(0, big ? 1.65 : u.type === 'horse' ? 2.05 : (u.type === 'archer' ? 1.42 : 1.25) + lift(u), 0));
-  let to = h ? aim() : u.aim; if (!to) return; const D = to.distanceTo(from), s = h ? (big ? 0 : u.type === 'archer' ? (ads > .6 ? 0 : .05) : lerp(.028, .006, ads) * (u.type === 'horse' ? 1.3 : 1)) : u.type === 'archer' ? .006 : big ? .03 : u.elite ? .04 : .06; if (s) to = to.clone().add(V(rand(-s, s), rand(-s, s) * .7, rand(-s, s)).multiplyScalar(D));
+  let to = h ? aim() : u.aim; if (!to) return; const D = to.distanceTo(from), s = (h ? (big ? 0 : u.type === 'archer' ? (ads > .6 ? 0 : .05) : lerp(.028, .006, ads) * (u.type === 'horse' ? 1.3 : 1)) : u.type === 'archer' ? .006 : big ? .03 : u.elite ? .04 : .06) * lv(u).miss; if (s) to = to.clone().add(V(rand(-s, s), rand(-s, s) * .7, rand(-s, s)).multiplyScalar(D));
   shoot(from, to, big ? 'shell' : 'bullet', u, u.team); u.muzzle = .05; if (h) { kick = Math.min(1.4, kick + (u.type === 'archer' || big ? 1.2 : .35)); camPitch = clamp(camPitch + (u.type === 'archer' ? .03 : big ? .012 : .0045), -1.3, 1.2); if (big) shake = .35; }
   if (big) { smoke(from, 9, .9); burst(from, 8, [0xffd23c, 0xff9a3c], { speed: 6, size: .3, life: .25 }); play('boom', from); u.kick = 1; } else { play(voice(u), from); if (!h || third()) burst(h ? u.pos.clone().add(fwd(u.yaw, 1.2)).add(V(-Math.cos(u.yaw) * .2, eye - .35, Math.sin(u.yaw) * .2)) : from, 1, 0xffe07a, { speed: .5, size: .32, life: .07, g: 0 }); }
   if (!big && --u.ammo <= 0) reload(u);
@@ -336,7 +347,7 @@ function release(u) {
   if (u.tool) return slam(u);
   if (u.gun && u.type === 'archer') return fire(u); if (u.type !== 'archer' && u.type !== 'cannon') return strike(u);
   const big = u.type === 'cannon', from = u.hero && !big ? muzzleAt(.7) : u.pos.clone().add(fwd(u.yaw, big ? 2.4 : .7)).add(V(0, big ? 1.2 : 1.35 + lift(u), 0));
-  let to = u.hero ? aim() : u.aim; if (!to) return; if (!u.hero) { const e = to.distanceTo(u.pos) * .035; to = to.clone().add(V(rand(-e, e), rand(-e, e) * .5, rand(-e, e))); }
+  let to = u.hero ? aim() : u.aim; if (!to) return; if (!u.hero) { const e = to.distanceTo(u.pos) * .035 * lv(u).miss; to = to.clone().add(V(rand(-e, e), rand(-e, e) * .5, rand(-e, e))); }
   const A = armOf(u), n = big && A.balls || 1; for (let i = 0; i < n; i++) { const off = to.clone().sub(from).applyAxisAngle(V(0, 1, 0), (i - (n - 1) / 2) * .075); shoot(from, n > 1 ? from.clone().add(off) : to, big ? 'ball' : 'arrow', u, u.team, big ? 0 : A.v); } if (big) { smoke(from, 8, .7); play('boom', from); u.push.addScaledVector(fwd(u.yaw), -3); u.kick = 1; if (u.hero) shake = .3; } else { play(voice(u), from); if (u.look === 'pirate') { smoke(from, 3, .35); if (u.hero) camPitch = clamp(camPitch + .02, -1.3, 1.2); } }
 }
 function shoot(from, to, kind, src, team, speed, copy) { if (FLY[kind]) return launch(from, to, kind, src, team, copy); // the last one marks a copy of the other player's shot: it looks real but does no harm
@@ -423,7 +434,7 @@ function think(u, dt) {
     else if (u.type === 'horse') { u.pass = (u.pass || 0) - dt; if (u.pass > 0) { goal = u.pos.clone().add(fwd(u.yaw, 8)); face = null; } else { goal = e.pos; stop = 1; if (d < 3) { attack(u); u.pass = 1.1; } } } // ride through, then turn round
     else { goal = e.pos; stop = 1.7; if (d > 4 && d < 6.5 && !u.boss && !(u.slideNext > time) && Math.random() < dt * .6) { slip(u, e.pos); if (u.slide) return; } u.sideT -= dt; if (u.sideT < 0) { u.sideT = rand(.6, 1.8); if (Math.random() < .5) u.side *= -1; }
       const danger = e.atk && !e.atk.done && d < 3.3 && fwd(e.yaw).dot(u.pos.clone().sub(e.pos).setY(0).normalize()) > .5; u.guardT -= dt;
-      if (danger && !u.atk && !(u.react > time)) { u.react = time + rand(.5, 1.1); if (Math.random() < skill(u)) { if (u.armed && Math.random() < .65) u.guardT = rand(.35, .8); else u.push.add(u.pos.clone().sub(e.pos).setY(0).normalize().multiplyScalar(7)).add(fwd(u.yaw + PI / 2, u.side * 4)); } }
+      if (danger && !u.atk && !(u.react > time)) { u.react = time + rand(.5, 1.1) * lv(u).wait; if (Math.random() < skill(u) + lv(u).block) { if (u.armed && Math.random() < .65) u.guardT = rand(.35, .8); else u.push.add(u.pos.clone().sub(e.pos).setY(0).normalize().multiplyScalar(7)).add(fwd(u.yaw + PI / 2, u.side * 4)); } }
       if (u.guardT > 0 && !u.atk) { u.block = true; sp = .35; } else if (u.cd <= 0) { if (d < 2.25) attack(u); } else if (d < 3.6) { side = u.side; stop = 2.3; sp = .6; if (d < 1.9) { goal = u.pos.clone().multiplyScalar(2).sub(e.pos); stop = .1; } } } // wait for an opening, circling
     if (gs && ranged && u.type !== 'cannon' && !u.guard && bold(u) < .7 && d > 5) { goal = goalAim(u); stop = 1.2; side = null; sp = .85; } // on the maps with a goal they shoot on the way instead of standing still
   } else { goal = objective(u); const f = forts[other(u.team)], L = loc(f, u.pos), gem = gemNear(u, gun ? 14 : ranged ? 13 : 3);
@@ -441,6 +452,9 @@ function steer(u, goal, stop, sp, face, side, dt) {
   if (dir.lengthSq() > .01) { for (const o of units) if (o !== u && !o.dead && o.team === u.team && flat(o.pos, u.pos) < 1.7) dir.addScaledVector(u.pos.clone().sub(o.pos).setY(0).normalize(), .35); // give friends room, step round props
     for (const t in forts) if (zone(u.pos) === t) { const q = loc(forts[t], u.pos); for (const [a, b, r] of forts[t].props) if (Math.hypot(q.x - a, q.z - b) < r + 1.1) { const o = W(forts[t], a, b), v = u.pos.clone().sub(o).setY(0).normalize(); dir.addScaledVector(V(v.z, 0, -v.x).multiplyScalar(Math.sign(v.z * d.x - v.x * d.z) || 1), .7); } } }
   if (dir.lengthSq() > .01 && Math.abs(u.pos.z) < G) for (const [a, b, r] of coversBy(u.pos.x, u.pos.z)) if (Math.hypot(u.pos.x - a, u.pos.z - b) < r + 1.2 && !(u.bag && flat(u.bag, u.pos) < 1.6)) { const v = V(u.pos.x - a, 0, u.pos.z - b).normalize(); dir.addScaledVector(V(v.z, 0, -v.x).multiplyScalar(Math.sign(v.z * d.x - v.x * d.z) || 1), .8); }
+  // wants to walk but goes nowhere (a wall of boxes right ahead): step sideways for a moment, the other way each time
+  u.stuckT = go && u.lastAt && flat(u.lastAt, u.pos) < dt * .4 ? (u.stuckT || 0) + dt : 0; (u.lastAt ||= V()).copy(u.pos); if (u.stuckT > .6) { u.stuckT = 0; u.asideS = -(u.asideS || u.side || 1); u.aside = time + rand(.7, 1.5); u.bag = null; }
+  if (go && u.aside > time) dir.set(d.z * u.asideS - d.x * .25, 0, -d.x * u.asideS - d.z * .25);
   u.vel.lerp(dir.multiplyScalar(u.speed * sp * (u.crouch > .5 ? .4 : 1)), Math.min(1, dt * 7)); const look = face && (!through || u.gun) ? face.clone().sub(u.pos) : u.vel; if (look.x * look.x + look.z * look.z > .05) u.yaw = turn(u.yaw, Math.atan2(look.x, look.z), dt * (swinging(u) ? .5 : 8));
 }
 
@@ -558,13 +572,13 @@ function revive(dt) { if (player.dead) { if (lost()) { respawn = Math.min(respaw
 let lastBombed = null;
 function rules(dt) {
   if (guest()) { supplies = Math.min(10, supplies + dt / 2.1); if ((timers.potion -= dt) < 0) { timers.potion = 16; if (potions.length < 7) addPotion(safeSpot()); } return revive(dt); }
-  const mod = modern(), more = MAP.size ? 2 : 0, cap = one() ? { them: 0, us: 0 } : duel() ? { them: 6 + more, us: 6 + more } : { them: Math.min(mod ? 11 : 13, 4 + save.round) + (caged() ? 1 : 0), us: (mod ? 5 : 3) + save.up.army }; supplies = Math.min(10, supplies + dt / 2.1);
-  for (const t of ['us', 'them']) { timers[t] -= dt; if (timers[t] <= 0) { timers[t] = t === 'them' && !duel() ? Math.max(1.5, 3.4 - save.round * .15) : 3; const n = alive(t).filter(u => !u.hero && !u.friend && !u.guard).length; if (n < cap[t] && !(caged() && t === 'them' && n >= armyLeft)) spawn(t, rideFor(pickType(t))); } }
+  const mod = modern(), more = MAP.size ? 2 : 0, cap = one() ? { them: 0, us: 0 } : duel() ? { them: 6 + more, us: 6 + more } : { them: Math.min(mod ? 11 : 13, 4 + save.round) + (caged() ? 1 : 0), us: (mod ? 5 : 3) + save.up.army }; const L = BOT_LV[botLevel()], slower = t => t === 'them' && !duel() ? L.wait : 1; if (!one() && !duel()) cap.them = Math.max(2, cap.them + L.more); supplies = Math.min(10, supplies + dt / 2.1);
+  for (const t of ['us', 'them']) { timers[t] -= dt; if (timers[t] <= 0) { timers[t] = (t === 'them' && !duel() ? Math.max(1.5, 3.4 - save.round * .15) : 3) * slower(t); const n = alive(t).filter(u => !u.hero && !u.friend && !u.guard).length; if (n < cap[t] && !(caged() && t === 'them' && n >= armyLeft)) spawn(t, rideFor(pickType(t))); } }
   if (caged() && armyLeft <= 6) for (const u of alive('them')) if (u.perch) { const s = u.perch.t[0] > 0 ? 9 : -9; u.perch = null; u.pos.copy(W(forts.them, s * .6, 3)); setType(u, 'soldier'); shout(u, 'free', 1); } // the last few leave their towers and charge
   if (caged() && armyLeft <= 0) return victory('us');
   if ((timers.guard -= dt) < 0) { timers.guard = 13; for (const t in guards) if (!(forts[t].open && (t === 'them' || duel()))) postGuards(t); }
   if ((timers.potion -= dt) < 0) { timers.potion = 16; if (potions.length < 7) addPotion(safeSpot()); }
-  const bombed = !arena() && save.round > 2 && (timers.tower -= dt) < 0 ? alive('us').filter(u => !u.perch && !u.boss && !on(u, 'unseen') && zone(u.pos) === 'field') : []; if (bombed.length) { timers.tower = Math.max(5, 12 - save.round * .6); // their castle fires at anybody in our team: run out of the ring
+  const bombed = !arena() && save.round > 2 && (timers.tower -= dt) < 0 ? alive('us').filter(u => !u.perch && !u.boss && !on(u, 'unseen') && zone(u.pos) === 'field') : []; if (bombed.length) { timers.tower = Math.max(5, 12 - save.round * .6) * L.wait; // their castle fires at anybody in our team: run out of the ring
     const others = bombed.filter(u => u !== lastBombed), at = lastBombed = pick(others.length ? others : bombed), to = at.pos.clone().addScaledVector(at.vel, .8).setY(0); to.x = clamp(to.x, -HALF_W, HALF_W); to.z = clamp(to.z, -G + 5, G - 2); to.y = ground(to); const from = V(0, 14, -G + 2); const s = shoot(from, to, 'ball', null, 'them', from.distanceTo(to) / 1.9); play('boom', from); smoke(from, 5, 1);
     s.warn = new T.Mesh(warnG, warnMat); s.warn.position.copy(to).y += .12; scene.add(s.warn); for (const u of bombed) if (!u.hero && onFoot(u) && !holding(u) && !(u.slideNext > time) && flat(u.pos, to) < 3.5 && Math.random() < .5) slip(u, u.pos.clone().add(fwd(u.yaw + PI / 2 * u.side, 5))); }
   revive(dt);
@@ -584,7 +598,7 @@ function finish() {
 const price = k => UPS[k].base + 35 * save.up[k];
 function card(parent, h, img, text, foot, on, o = {}) { const b = document.createElement('button'); b.className = 'card' + (o.sel ? ' sel' : ''); b.disabled = !!o.off; if (img) { const i = new Image(); i.src = img; i.alt = ''; b.append(i); } for (const [t, s] of [['h3', h], ['span', text], ['b', foot]]) { const e = document.createElement(t); e.textContent = s; b.append(e); } if (o.edge) o.edge.forEach((s, i) => { const e = document.createElement('em'); e.className = i ? 'bad' : 'good'; e.textContent = (i ? '− ' : '+ ') + s; b.insertBefore(e, b.lastChild); }); b.onclick = on; parent.append(b); return b; }
 function shop(head, sub) {
-  if (head) { $('sh').textContent = head; $('ss').textContent = sub || ''; } $('purse').textContent = save.gold + ' gold'; $('cls').textContent = $('ups').textContent = ''; $('go').textContent = (caged() ? 'Guard their king: round ' : 'Start round ') + save.round; $('shop').hidden = false; places(); $('mpb').textContent = 'Map: ' + MAP.name + ' · ' + MAP.job; document.querySelectorAll('[data-place]').forEach(b => b.hidden = !kingMap()); $('tpt').textContent = 'Traps: ' + (touch ? 'tap the trap button' : 'press B') + ' in battle to put them down'; trapCards($('tpw'), true);
+  if (head) { $('sh').textContent = head; $('ss').textContent = sub || ''; } $('purse').textContent = save.gold + ' gold'; $('cls').textContent = $('ups').textContent = ''; dressLevel(); $('go').textContent = (caged() ? 'Guard their king: round ' : 'Start round ') + save.round; $('shop').hidden = false; places(); $('mpb').textContent = 'Map: ' + MAP.name + ' · ' + MAP.job; document.querySelectorAll('[data-place]').forEach(b => b.hidden = !kingMap()); $('tpt').textContent = 'Traps: ' + (touch ? 'tap the trap button' : 'press B') + ' in battle to put them down'; trapCards($('tpw'), true);
   const K = kit(); $('cls').classList.add('five'); for (const k in K) { const c = K[k], own = save.own.includes(k); card($('cls'), c.name, pic(k), c.text, save.cls === k ? 'You start as this' : own ? 'Choose' : 'Unlock: ' + c.cost + ' gold', () => { if (!own) { save.gold -= c.cost; save.own.push(k); play('coin'); } save.cls = k; store(); shop(); }, { edge: EDGES[k], sel: save.cls === k, off: !own && save.gold < c.cost }); }
   for (const k in UPS) { const max = save.up[k] >= 5; card($('ups'), UPS[k].name, '', UPS[k].text, max ? 'Full' : 'Level ' + save.up[k] + ' of 5: ' + price(k) + ' gold', () => { save.gold -= price(k); save.up[k]++; play('coin'); store(); shop(); }, { off: max || save.gold < price(k) }); }
   $('pt').textContent = 'Powerups: ' + (touch ? 'tap the lightning button' : 'press T') + ' in battle to use them'; powerCards($('pw'), true);
@@ -660,6 +674,8 @@ $('snd').onclick = () => { sound = !sound; if (out) out.gain.value = sound ? .5 
 function showSettings() {
   $('set').hidden = false; document.querySelectorAll('[data-ctl]').forEach(b => { b.classList.toggle('sel', (b.dataset.ctl === 'phone') === touch); b.onclick = () => setControls(b.dataset.ctl); }); const E = $('ages'); E.textContent = ''; for (const a in AGES) { const b = document.createElement('button'), im = new Image(); im.src = pics[a + 'soldier']; im.alt = ''; b.dataset.evo = a; b.classList.toggle('sel', a === opt.evo); b.append(im, AGES[a].name); b.onclick = () => setEvolution(a); E.append(b); }
   document.querySelectorAll('[data-view]').forEach(b => { b.classList.toggle('sel', b.dataset.view === (opt.view === 'third' ? 'third' : 'first')); b.onclick = () => setView(b.dataset.view); });
+  document.querySelectorAll('[data-level]').forEach(b => { b.textContent = BOT_LV[b.dataset.level].name; b.classList.toggle('sel', b.dataset.level === (Object.hasOwn(BOT_LV, opt.level) ? opt.level : 'medium')); b.onclick = () => setLevel(b.dataset.level); });
+  $('lvt').textContent = guest() ? 'The player who made the room chooses the level.' : mode() === 'rank' ? 'In ranked games the bots get better with your rank, so the level doesn\'t count here.' : BOT_LV[botLevel()].text + (duel() ? ' Both teams get the same soldiers.' : '');
   $('evt').textContent = AGES[opt.evo].about + ' Special weapons: ' + TOOLS[opt.evo].map(t => t.name.toLowerCase()).join(' and ') + '. ' + (duel() ? 'This battle keeps its evolution. Your choice counts the next time you play.' : 'It changes at once, even in the middle of a battle. When you play with friends, the player who makes the room decides.');
   document.querySelectorAll('[data-arms]').forEach(b => { b.classList.toggle('sel', (b.dataset.arms === 'crazy') === opt.crazy); b.onclick = () => setCrazy(b.dataset.arms === 'crazy'); });
   $('art').textContent = opt.crazy ? 'Every weapon has its own trick. ' + ['hand', 'far', 'ride', 'gun', 'bike'].map((k, i) => AGES[opt.evo].kit[i][0] + ': ' + ARMS[opt.evo][k].tip + '.').join(' ') : 'Weapons work the same in every evolution. Choose Crazy to give each one its own trick.';
@@ -697,6 +713,11 @@ function say(s, t = 1.5) { const m = $('msg'); m.textContent = s; m.classList.to
 let eye = 1.62;
 // third person: the camera floats behind you. Shots still leave from your own eyes (eyeAt) and fly to what the dot points at, so both views are equally exact.
 let behind = 0, outside = false; const eyeAt = V(), third = () => outside, blockedAt = p => solidAt(p) || p.y < ground(p) + .25;
+function setLevel(l) { // it counts at once: soldiers who are already there get stronger or weaker too
+  const was = units.map(lv); opt.level = l; keepOpt(); if (!guest()) units.forEach((u, i) => { const a = was[i], b = lv(u); if (a === b) return; u.speed *= b.speed / a.speed; if (!u.bot && !u.boss) { u.hp *= b.hp / a.hp; u.max *= b.hp / a.hp; } }); dressLevel(); if (!$('set').hidden) showSettings(); if (vs && !vs.on) hall();
+}
+const nextLevel = () => { const L = Object.keys(BOT_LV); setLevel(L[(L.indexOf(Object.hasOwn(BOT_LV, opt.level) ? opt.level : 'medium') + 1) % L.length]); };
+function dressLevel() { const n = mode() === 'rank' ? 'by rank' : BOT_LV[botLevel()].name; for (const id of ['lt', 'ls', 'vlv']) { $(id).textContent = 'Bots: ' + n; $(id).disabled = mode() === 'rank'; $(id).onclick = nextLevel; } }
 function setView(v) { opt.view = v; keepOpt(); dressView(); if (!$('set').hidden) showSettings(); }
 function dressView() { $('cam').classList.toggle('on', opt.view === 'third'); $('cam').setAttribute('aria-label', opt.view === 'third' ? 'Look through your own eyes' : 'See yourself from behind'); }
 function follow(d, dt) {
