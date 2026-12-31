@@ -130,6 +130,11 @@ const tankParts = t => { const k = ARMY[t], a = [P(box(2.1, .62, 3.6), k.cloth, 
 const turretParts = t => { const k = ARMY[t]; return [P(cyl(.82, 1.02, .62, 8), k.cloth, [0, .3, -.1], [0, PI / 8, 0], { flat: 1 }), P(box(.7, .45, .5), k.dark, [0, .3, .85]), P(cyl(.3, .34, .16, 12), k.dark, [-.3, .68, -.3]), P(box(1.2, .3, .5), k.dark, [0, .32, -1.05]), P(cyl(.02, .02, 1.3, 4), GUN, [.6, 1.1, -.6]), P(box(.5, .12, .02), k.vest, [.6, 1.65, -.86]), P(cyl(.45, .45, .02, 5), 0xf4f1e6, [0, .3, .02], [0, 0, 0], { s: [2.3, 1, .1], ink: 0 })]; };
 const gunBarrelParts = () => [P(cyl(.1, .13, 2.5, 10), GUN2, [0, 0, 1.3], [PI / 2, 0, 0]), P(cyl(.16, .16, .32, 10), GUN, [0, 0, 2.5], [PI / 2, 0, 0])];
 const jeepParts = t => { const k = ARMY[t]; return [P(box(1.5, .45, 3), k.cloth, [0, .75, 0]), P(box(1.44, .32, .95), k.cloth, [0, 1.08, 1]), P(box(1.5, .3, .1), k.dark, [0, .8, 1.53]), P(box(1.6, .1, 3.1), k.dark, [0, .55, 0]), P(box(1.4, .5, .06), 0xbfe3ea, [0, 1.45, .5], [-.2, 0, 0]), P(box(1.5, .06, .08), k.dark, [0, 1.7, .45]), P(box(.5, .5, .14), 0x3a2c22, [0, 1.15, -.55]), P(box(1.4, .12, .4), k.vest, [0, 1.27, 1.1]), P(ball(.12), 0xffe9a0, [.5, .95, 1.55]), P(ball(.12), 0xffe9a0, [-.5, .95, 1.55]), P(cyl(.05, .05, .9, 6), GUN, [0, 1.6, -.95]), P(box(.12, .16, .6), GUN, [.0, 2.05, -.8]), P(cyl(.035, .035, .7, 6), GUN, [0, 2.08, -.25], [PI / 2, 0, 0])]; };
+// the motorcycle: low and thin, with two guns at the front. The front points to +z like the jeep.
+const bikeParts = t => { const k = ARMY[t]; return [P(ball(.3, 12, 8), k.cloth, [0, .98, .28], [0, 0, 0], { s: [.72, .72, 1.3] }), P(box(.3, .14, .85), 0x3a2c22, [0, .93, -.42], [.08, 0, 0]), P(box(.3, .34, .5), 0x4a4d5a, [0, .58, .08]), P(cyl(.1, .1, .42, 8), 0x9a9a92, [0, .62, .1], [0, 0, PI / 2]), P(box(.16, .12, 1.3), k.dark, [0, .66, -.1], [.12, 0, 0]),
+  ...[-1, 1].flatMap(s => [P(cyl(.035, .035, .95, 6), 0x9a9a92, [s * .15, .78, .86], [-.38, 0, 0]), P(cyl(.06, .07, 1, 7), 0x9a9a92, [s * .22, .44, -.55], [PI / 2 - .08, 0, 0]), P(cyl(.04, .04, .22, 6), 0x2a2a2e, [s * .42, 1.27, .5], [0, 0, PI / 2]), P(cyl(.04, .04, .75, 6), GUN, [s * .24, .98, .95], [PI / 2, 0, 0])]),
+  P(cyl(.03, .03, .8, 6), 0x9a9a92, [0, 1.25, .54], [0, 0, PI / 2]), P(ball(.15), k.dark, [0, 1.1, .78]), P(ball(.11), 0xffe9a0, [0, 1.1, .87], [0, 0, 0], { ink: 0 }), P(box(.3, .06, .62), k.cloth, [0, .88, 1.02], [.1, 0, 0]), P(box(.3, .06, .6), k.cloth, [0, .9, -.95], [-.15, 0, 0]), P(box(.18, .1, .06), 0xe2503d, [0, .82, -1.24], [0, 0, 0], { ink: 0 })]; };
+const bikeTyreParts = () => [P(cyl(.42, .42, .2, 16), 0x2a2a2e, [0, 0, 0], [0, 0, PI / 2]), P(cyl(.22, .22, .23, 8), 0x9a9a92, [0, 0, 0], [0, 0, PI / 2])];
 const tyreParts = () => [P(cyl(.4, .4, .28, 14), 0x2a2a2e, [0, 0, 0], [0, 0, PI / 2]), P(cyl(.18, .18, .32, 8), 0x9a9a92, [0, 0, 0], [0, 0, PI / 2])];
 const armParts = t => [P(cyl(.11, .1, .38, 8), TEAM[t].dark, [0, -.18, 0]), P(cyl(.125, .11, .15, 8), 0x6b3f20, [0, -.37, 0]), P(ball(.13), SKIN, [0, -.5, 0])];
 const legParts = t => [P(cyl(.14, .12, .38, 8), 0x4a4350, [0, -.18, 0]), P(cyl(.145, .15, .2, 8), 0x6b3f20, [0, -.42, 0]), P(ball(.15), 0x6b3f20, [0, -.49, .08], [0, 0, 0], { s: [.95, .68, 1.45] })];
@@ -164,6 +169,7 @@ const potionParts = () => [P(ball(.22), 0xe2352b, [0, .24, 0]), P(cyl(.08, .1, .
 
 // Puts together one fighter; returns the moving pieces so the game can pose them.
 function makeFighter(team, type, hero, era) {
+  const bike = type === 'bike'; if (bike) type = 'horse'; // a motorcycle is a rider like the jeep, with its own model
   const m = {}, root = group(), rider = group(), king = type === 'king', S = (king ? KINGS : SKINS)[era] || {}, mod = !king && AGES[era]?.base === 'mod'; root.add(rider);
   const add = (parent, key, f, x = 0, y = 0, z = 0) => { const a = meshOf(cached(key, f)); a.position.set(x, y, z); parent.add(a); return a; };
   const skin = (parent, name, key, f, x, y, z) => S[name] ? add(parent, (king ? 'king' : '') + era + name + team, () => S[name](team), x, y, z) : add(parent, key, f, x, y, z); // this evolution's own piece, or the usual one
@@ -175,7 +181,8 @@ function makeFighter(team, type, hero, era) {
   m.legR = skin(rider, S.legR ? 'legR' : 'leg', 'leg' + mk, leg, -.18, .58, 0); m.legL = skin(rider, 'leg', 'leg' + mk, leg, .18, .58, 0);
   if (mod) {
     if (type === 'soldier') m.sword = skin(m.body, 'm16', 'm16', m16Parts, -.16, 1.13, .52); if (type === 'archer') m.sword = skin(m.body, 'sniper', 'sniper', sniperParts, -.16, 1.2, .5); if (m.sword) m.sword.scale.setScalar(1.15);
-    if (type === 'horse') { m.jeep = skin(root, 'jeep', 'jeep' + team, () => jeepParts(team)); m.tyres = [[-.75, 1.05], [.75, 1.05], [-.75, -1.05], [.75, -1.05]].map(p => skin(m.jeep, 'tyre', 'tyre', tyreParts, p[0], .42, p[1])); if (S.still) m.tyres = null; rider.position.set(0, .62, -.35); }
+    if (bike) { m.bike = true; m.jeep = add(root, 'bike' + team, () => bikeParts(team)); m.tyres = [1, -1].map(z => add(m.jeep, 'bikeTyre', bikeTyreParts, 0, .42, z * 1.02)); rider.position.set(0, .4, -.42); }
+    else if (type === 'horse') { m.jeep = skin(root, 'jeep', 'jeep' + team, () => jeepParts(team)); m.tyres = [[-.75, 1.05], [.75, 1.05], [-.75, -1.05], [.75, -1.05]].map(p => skin(m.jeep, 'tyre', 'tyre', tyreParts, p[0], .42, p[1])); if (S.still) m.tyres = null; rider.position.set(0, .62, -.35); }
     if (type === 'cannon') { m.tank = skin(root, 'tank', 'tank' + team, () => tankParts(team)); m.turret = skin(root, 'turret', 'turret' + team, () => turretParts(team), 0, 1.3, 0); m.barrel = skin(m.turret, 'gunBarrel', 'tankgun', gunBarrelParts, 0, .32, .9); m.turret.add(rider); rider.position.set(-.3, -.55, -.3); }
   } else if (type === 'archer') { m.bow = skin(m.armL, 'bow', 'bow', bowParts, 0, -.52, .05); m.bow.rotation.x = PI / 2; }
   else if (type !== 'cannon' && type !== 'king') {

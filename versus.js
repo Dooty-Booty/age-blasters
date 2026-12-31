@@ -96,7 +96,7 @@ async function enter(code, role, live, note) {
   try { return await api.join('castle-' + code.toLowerCase()); } catch (e) { throw Error(e?.code === 'not_permitted' || e?.code === 'not_granted' ? "You can't join rooms on this page. Ask the owner to share the game with you, and make sure you are signed in." : 'Could not connect. Try again in a moment.'); }
 }
 function begin(role, code, net) { vs = { role, code, net, on: false, side: 'us', guests: new Map(), list: [], me: null, ev: '', crz: false, crazy: false, map: 'valley', mpp: 'valley', mode: '', mdp: '', msg: '', sw: 0, life: 0, score: { us: 0, them: 0 }, n: 0, t: 0, sendT: 0, tick: 0, seq: 0, out: [], sent: 0, fx: [], fxSeq: 0, fxGot: 0, orders: { us: 'attack', them: 'attack' }, lead: {}, who: new Map(), menu: false, seen: 0, last: null, won: '', zs: [], zq: 0, zGot: 0, sh: [], shq: 0, shGot: 0 }; }
-const others = role => vs.net.peers().filter(p => !p.sameTab && p.kind !== 'agent' && p.presence?.s?.v === 11 && p.presence.s.role === role), myPeer = () => vs.net.peers().find(p => p.sameTab)?.peer;
+const others = role => vs.net.peers().filter(p => !p.sameTab && p.kind !== 'agent' && p.presence?.s?.v === 12 && p.presence.s.role === role), myPeer = () => vs.net.peers().find(p => p.sameTab)?.peer;
 function keepName() { opt.name = cleanName($('vn').value, ''); $('vn').value = opt.name; keepOpt(); }
 async function makeRoom() {
   keepName(); const me = ++trying, code = Array.from({ length: 5 }, () => pick(CODE)).join(''); room2('Making a room…', '');
@@ -115,7 +115,7 @@ $('vmp').onclick = () => { if (vs?.role === 'h' && !vs.on) openMaps('vs'); }; $(
 // ---------- starting, ending ----------
 function startDuel(n, look, evo, side, crazy, map, m) { // the player who made the room picks the map, the evolution and the weapons
   if (!vs.solo) { vs.solo = save; vs.max = { us: forts.us.max, them: forts.them.max }; }
-  const { cls, place } = vs.save || vs.solo; vs.save = save = { ...fresh(), round: look, own: [...KINDS], cls, place };
+  const { cls, place } = vs.save || vs.solo; vs.save = save = { ...fresh(), round: look, own: [...KINDS, 'bike'], cls, place };
   Object.assign(vs, { on: true, side: isFlat(m) ? 'us' : side, mode: isMode(m) ? m : '', slots: new Map(), crazy: !!crazy, map: isMap(map) ? map : 'valley', evo: isAge(evo) ? evo : 'mod', n, life: 0, won: '', msg: '', sig: '', menu: false, orders: { us: 'attack', them: 'attack' }, heardOrder: '', lead: {}, who: new Map(), uid: 0, fx: [], out: [], seen: vs.t, zs: [], sh: [] }); for (const p of vs.guests.values()) { p.unit = null; p.order = ''; p.min = p.seen = 0; } for (const t in forts) forts[t].max = 250; rebuilt = null;
   $('vs').hidden = $('set').hidden = true; document.body.classList.add('duel'); startRound(); cover.mesh.rotation.y = mir() < 0 ? PI : 0;
 }
@@ -128,19 +128,20 @@ function guestGone(p) { vs.guests.delete(p.peer); if (vs.on) leaveSeat(p.slot); 
 // ---------- sending ----------
 function netSend(kind, ...a) { if (vs?.on && vs.out.length < 60) vs.out.push([++vs.seq, kind, ...a]); }
 function netHit(u, amt, src, o) { // the guest hit somebody: show it now, and tell the computer that runs the battle
-  if (src !== player || !u.puppet) return; const n = Math.min(4000, Math.ceil(amt * 10) / 10), last = vs.out.find(e => e[1] === 'h' && e[2] === u.id && e[0] > vs.sent && !e[5] && !o.head);
-  if (last) last[3] = Math.min(4000, last[3] + n); else netSend('h', u.id, n, Math.round(o.kb || 5), o.head ? 1 : 0); u.flash = .03; number(u.pos, o.head ? 'Head shot!' : Math.round(amt), o.head ? '#ffc93c' : '#fff'); play(o.head ? 'head' : o.punch ? 'punch' : 'hit', u.pos); burst(u.pos.clone().add(V(0, 1.2, 0)), 5, [0xffffff, 0xffc93c], { speed: 4, size: .12, life: .3 });
+  if (src !== player || !u.puppet) return; const n = Math.min(4000, Math.ceil(amt * 10) / 10), last = vs.out.find(e => e[1] === 'h' && e[2] === u.id && e[0] > vs.sent && !e[5] && !o.head && !e[6] === !o.blast);
+  if (last) last[3] = Math.min(4000, last[3] + n); else netSend('h', u.id, n, Math.round(o.kb || 5), o.head ? 1 : 0, o.blast ? 1 : 0); u.flash = .03; number(u.pos, o.head ? 'Head shot!' : Math.round(amt * odds(u, src, o)), o.head ? '#ffc93c' : '#fff'); play(o.head ? 'head' : o.punch ? 'punch' : 'hit', u.pos); burst(u.pos.clone().add(V(0, 1.2, 0)), 5, [0xffffff, 0xffc93c], { speed: 4, size: .12, life: .3 });
 }
 function netGate(team, amt, src, p) { if (src !== player || team !== 'them' || !(amt > 0)) return; const last = vs.out.find(e => e[1] === 'g' && e[0] > vs.sent); if (last) last[2] += amt; else netSend('g', amt); number(p, Math.max(1, Math.round(amt)), '#ffd9b0'); play('stone', p); burst(p, 4, [0x8a5630, 0x6b3f20], { speed: 5, size: .2, life: .6 }); }
 function noteShot(s, from) { s.fx = { q: ++vs.fxSeq, t: vs.t, id: s.src?.id || 0, kind: SHOTS.indexOf(s.kind), from: from.clone(), v: s.v.clone() }; vs.fx.push(s.fx); if (vs.fx.length > 30) vs.fx.shift(); }
 const packShots = () => { vs.fx = vs.fx.filter(f => vs.t - f.t < .35); return vs.fx.length ? [vs.fx[0].q, vs.fx.map(f => enc(f.id, 2) + enc(f.kind, 1) + encPos(f.from) + [f.v.x * mir(), f.v.y, f.v.z * mir()].map(c => enc((c + 200) * 10, 2)).join('')).join('')] : 0; };
 const flagsA = u => (u.flee > 0 ? 1 : 0) | (u.crouch > .5 ? 2 : 0) | (u.grab > 0 ? 4 : 0) | (u.reload > 0 ? 8 : 0) | (u.dead ? 16 : 0) | (u.perch ? 32 : 0), flagsB = u => (u.armed ? 1 : 0) | (u.atk ? 2 : 0) | (u.atk?.glint && !u.atk.done ? 4 : 0) | (u.hero || u.friend || u.bot ? 8 : 0) | (u.prone > .5 ? 16 : 0) | (u.block ? 32 : 0);
 // ice, chicken, giant, invisible and gold shield, then the special weapon in hand
-const flagsC = u => (on(u, 'ice') ? 1 : 0) | (on(u, 'chick') ? 2 : 0) | (on(u, 'giant') ? 4 : 0) | (on(u, 'unseen') ? 8 : 0) | (on(u, 'shield') ? 16 : 0), flagsD = u => (u.tool || 0) | (on(u, 'burn') ? 4 : 0) | (SPELLS.findIndex(k => on(u, k)) + 1) * 8; // then one trick that is working on them
+const flagsC = u => (on(u, 'ice') ? 1 : 0) | (on(u, 'chick') ? 2 : 0) | (on(u, 'giant') ? 4 : 0) | (on(u, 'unseen') ? 8 : 0) | (on(u, 'shield') ? 16 : 0) | (u.bike ? 32 : 0), flagsD = u => (u.tool || 0) | (on(u, 'burn') ? 4 : 0) | (SPELLS.findIndex(k => on(u, k)) + 1) * 8; // then one trick that is working on them
 function noteShow(kind, a, b, slot = 0) { vs.sh.push([++vs.shq, vs.t, SHOWS.indexOf(kind), encPos(a) + encPos(b), slot]); if (vs.sh.length > 40) vs.sh.shift(); }
+const kindAt = (str, i) => { const k = KINDS[dec(str, i + 2, 1) & 3]; return k === 'horse' && dec(str, i + 14, 1) & 32 && kit().bike ? 'bike' : k; }; // the motorcycle is a rider with a mark
 const packUnit = u => enc(u.id, 2) + enc(KINDS.indexOf(u.type) | (u.team === 'us' ? 4 : 0) | (u.elite ? 8 : 0) | (u.era === 'mod' ? 16 : 0) | (u.boss ? 32 : 0), 1) + encPos(u.pos) + encYaw(u.yaw) + enc(u.hp / u.max * 63 + .49, 1) + enc(flagsA(u), 1) + enc(flagsB(u), 1) + enc(flagsC(u), 1) + enc(flagsD(u), 1);
 function netPut() {
-  const h = vs.role === 'h', s = { v: 11, role: vs.role, q: ++vs.tick, n: vs.n }, G2 = [...vs.guests.values()];
+  const h = vs.role === 'h', s = { v: 12, role: vs.role, q: ++vs.tick, n: vs.n }, G2 = [...vs.guests.values()];
   if (h) { s.on = vs.on ? 1 : 0; s.ev = vs.on ? vs.evo : opt.evo; s.cz = (vs.on ? vs.crazy : opt.crazy) ? 1 : 0; s.mp = vs.on ? vs.map : opt.map; s.md = vs.on ? vs.mode : isMode(opt.mode) ? opt.mode : ''; s.l = players().map(p => [p.peer, p.name, SIDES.indexOf(p.team), p.slot]); s.sc = [vs.score.us, vs.score.them]; s.a = Object.fromEntries(G2.map(p => [p.slot, p.got])); } else { s.nm = myName(''); s.sw = vs.sw; }
   if (vs.on) { s.x = packShots(); vs.sh = vs.sh.filter(e => vs.t - e[1] < .5); if (vs.sh.length) s.h = vs.sh.map(e => [e[0], e[2], e[3], e[4]]);
     if (!h) { s.o = order; s.e = vs.out.slice(0, 40); vs.sent = vs.seq; if (player) s.p = [player.life, packUnit(player)]; }
@@ -175,13 +176,13 @@ function fromGuest(p, s) { // p: what the host knows about this player
   p.name = cleanName(s.nm, 'Player ' + (p.slot + 1)); const sw = num(s.sw, 0, 1e6); if (sw !== p.sw) { p.sw = sw; if (!vs.on) p.team = other(p.team); }
   if (!vs.on || s.n !== vs.n) return; heard(s, p); const q = s.p, life = Array.isArray(q) ? num(q[0], 0, 1e6) : 0;
   if (ORDERS[s.o] && s.o !== p.order) { if (p.order) { vs.lead[p.team] = p; if (p.team === 'us') { order = s.o; say(p.name + ': ' + ORDERS[order], 1.6); } else vs.orders.them = s.o; } p.order = s.o; }
-  if (life && typeof q[1] === 'string' && state === 'play') { p.seen = Math.max(p.seen || 0, life); let f = p.unit; const type = KINDS[dec(q[1], 2, 1) & 3]; if ((!f || f.dead && life > f.life) && (life < (p.min || 0) || dec(q[1], 12, 1) & 16 || FX().play && !FX().play.includes(p.slot))) ; else if (!f || f.dead && life > f.life) { f = p.unit = spawn(teamIn(p), type, { friend: true, slot: p.slot, era: dec(q[1], 2, 1) & 16 ? 'mod' : 'old', at: decPos(q[1], 3) }); f.life = life; f.slot = p.slot; }
-    if (f) f.who = p.name; if (f && !f.dead && f.life === life) { if (f.type !== type && mode() !== 'gun') setType(f, type); sample(f, q[1], 0); } }
+  if (life && typeof q[1] === 'string' && state === 'play') { p.seen = Math.max(p.seen || 0, life); let f = p.unit; const type = kindAt(q[1], 0); if ((!f || f.dead && life > f.life) && (life < (p.min || 0) || dec(q[1], 12, 1) & 16 || FX().play && !FX().play.includes(p.slot))) ; else if (!f || f.dead && life > f.life) { f = p.unit = spawn(teamIn(p), type, { friend: true, slot: p.slot, era: dec(q[1], 2, 1) & 16 ? 'mod' : 'old', at: decPos(q[1], 3) }); f.life = life; f.slot = p.slot; }
+    if (f) f.who = p.name; if (f && !f.dead && f.life === life) { if (kindOf(f) !== type && mode() !== 'gun') setType(f, type); sample(f, q[1], 0); } }
   for (const e of Array.isArray(s.e) ? s.e.slice(0, 40) : []) { const q = num(e?.[0], 0, 1e9); if (q <= p.got) continue; p.got = q; if (state === 'play') guestDid(p, e); }
 }
 function guestDid(p, [, kind, a, b, c, head, up2, d]) {
   const f = p.unit, up = f && !f.dead, foe2 = other(teamIn(p)), target = () => units.find(u => u.id === a && f && foe(f, u) && !u.dead);
-  if (kind === 'h') { const u = target(); if (u && f) damage(u, num(b, 0, 9999), f, { from: f.pos.clone(), kb: num(c, 0, 30), bullet: 1, arrow: 1, head: !!head }); }
+  if (kind === 'h') { const u = target(); if (u && f) damage(u, num(b, 0, 9999), f, { from: f.pos.clone(), kb: num(c, 0, 30), bullet: 1, arrow: 1, blast: up2 ? 1 : 0, head: !!head }); }
   else if (kind === 'g') { if (f) hitGate(foe2, num(a, 0, 200), f, W(forts[foe2], rand(-1.5, 1.5), .3).setY(2)); }
   else if (kind === 't') { const k = want(p.team); if (up && k && !k.by && k.pos.distanceTo(f.pos) < 7) takeKing(f); } else if (kind === 'd') { for (const t in kings) if (kings[t].by === f) dropKing(kings[t]); }
   else if (kind === 'z') { const u = target(), k = TROUBLE[num(b, 0, 20)]; if (u && f && k) afflict(u, k, num(c, -110, 110), num(head, -110, 110), num(up2, 0, 20), f, num(d, 0, 9999)); }
@@ -190,7 +191,7 @@ function guestDid(p, [, kind, a, b, c, head, up2, d]) {
   else if (kind === 'o') { const r = tally.get(p.slot); if (r) r.prop = (r.prop + 1) % propKinds().length; }
   else if (kind === 'w') { if (up && !one()) callGuards(f); }
   else if (kind === 'p') { if (up) f.hp = Math.min(f.max, f.hp + HEAL); }
-  else if (kind === 'c') { const t = CARDS[num(a, 0, 4)]?.k; if (t === 'heal') { if (up) f.hp = Math.min(f.max, f.hp + HEAL); } else if (t && !one() && alive(p.team).length < 18) { const u = spawn(p.team, t, t === 'cannon' ? { at: W(forts[p.team], rand(-8, 8), 5) } : {}); smoke(u.pos.clone().setY(.6), 6, .6); } }
+  else if (kind === 'c') { const t = CARDS[num(a, 0, 5)]?.k; if (t === 'heal') { if (up) f.hp = Math.min(f.max, f.hp + HEAL); } else if (t && hasCard(CARDS[a]) && !one() && alive(p.team).length < 18) { const u = spawn(p.team, t, t === 'cannon' ? { at: W(forts[p.team], rand(-8, 8), 5) } : {}); smoke(u.pos.clone().setY(.6), 6, .6); } }
 }
 function fromHost(s) {
   const n = num(s.n, 0, 1e6), id0 = myPeer(); vs.list = (Array.isArray(s.l) ? s.l : []).slice(0, MAX + 1).map(e => ({ peer: e?.[0], name: cleanName(e?.[1], 'Player'), team: SIDES[e?.[2]] || 'us', slot: num(e?.[3], 0, MAX) })); const me = vs.list.find(p => p.peer === id0); vs.full = !me && vs.list.length > MAX; if (!me) return; vs.me = me; vs.ev = s.ev; vs.crz = !!s.cz; vs.mpp = s.mp; vs.mdp = isMode(s.md) ? s.md : ''; if (Array.isArray(s.sc)) vs.score = { us: num(s.sc[0], 0, 999), them: num(s.sc[1], 0, 999) };
@@ -198,9 +199,9 @@ function fromHost(s) {
   if (n !== vs.n || typeof s.u !== 'string') return; vs.out = vs.out.filter(e => e[0] > num(s.a?.[me.slot], 0, 1e9)); const o = s.o?.[SIDES.indexOf(vs.side)]; if (ORDERS[o] && o !== vs.heardOrder) { vs.heardOrder = o; order = o; }
   const M = (Array.isArray(s.m) ? s.m : []).filter(Array.isArray), mine = M.find(e => e[0] === me.slot); vs.uid = mine?.[4] || 0; vs.slots = new Map(M.map(e => [e[4], num(e[0], 0, 5)])); readTally(s.st); vs.who = new Map(M.map(e => [e[4], tally.get(e[0])?.name || vs.list.find(p => p.slot === e[0])?.name]));
   heard(s, vs); if (state !== 'play') return; const seen = new Set(), u0 = s.u.slice(0, SIZE * 60);
-  for (let i = 0; i + SIZE <= u0.length; i += SIZE) { const id = dec(u0, i, 2), t = dec(u0, i + 2, 1), type = KINDS[t & 3], slot = vs.slots.get(id), team = rule().free ? 'them' : sideOf(t & 4 ? 'us' : 'them'), dead = dec(u0, i + 12, 1) & 16, hero = dec(u0, i + 13, 1) & 8; if (id === vs.uid) continue; seen.add(id);
+  for (let i = 0; i + SIZE <= u0.length; i += SIZE) { const id = dec(u0, i, 2), t = dec(u0, i + 2, 1), type = kindAt(u0, i), slot = vs.slots.get(id), team = rule().free ? 'them' : sideOf(t & 4 ? 'us' : 'them'), dead = dec(u0, i + 12, 1) & 16, hero = dec(u0, i + 13, 1) & 8; if (id === vs.uid) continue; seen.add(id);
     let u = units.find(u => u.puppet && u.id === id); if (!u) { if (dead) continue; u = spawn(team, type, { id, slot, puppet: true, friend: !!hero, elite: !!(t & 8), era: t & 16 ? 'mod' : 'old', at: decPos(u0, i + 3) }); u.max = 100; u.hp = 100; if (t & 32) { u.boss = true; u.c = { ...u.c, r: 1.3 }; } } if (u.dead) continue;
-    if (u.type !== type && mode() !== 'gun') setType(u, type); if (dead) { u.hp = 0; die(u, null, fwd(u.yaw, -1)); continue; } sample(u, u0, i); }
+    if (kindOf(u) !== type && mode() !== 'gun') setType(u, type); if (dead) { u.hp = 0; die(u, null, fwd(u.yaw, -1)); continue; } sample(u, u0, i); }
   for (const u of [...units]) if (u.puppet && !u.dead && !seen.has(u.id)) drop(units, u);
   readTraps(s.tr); readGoal(s.g);
   if (Array.isArray(s.f) && kingMap()) SIDES.forEach((q, i) => { const t = sideOf(q), f = forts[t], hp = num(s.f[i], 0, f.max); if (hp < f.hp) { f.hit = .25; if (t === 'us') play('stone', W(f, 0, 0)); } f.hp = hp; if (s.f[i + 2] && !f.open) breakGate(t); });
@@ -220,9 +221,9 @@ function sample(u, str, i) { const b = dec(str, i + 12, 1), c = dec(str, i + 13,
   if ((b & 1) && !(u.flee > 0)) shout(u, 'run', .5); u.flee = b & 1; u.want = c & 16 ? 2 : b & 2 ? 1 : 0; u.block = !!(c & 32); u.grab = b & 4 ? 1 : 0; u.reload = b & 8 ? 1 : 0; if (b & 32) { if (!u.perch) { const at = u.net[u.net.length - 1].p, f = forts[u.team], t = [...TOWERS].sort((a, b) => flat(W(f, a[0], a[1]), at) - flat(W(f, b[0], b[1]), at))[0]; u.perch = { t }; } } else u.perch = null;
   if (c & 4) { u.atk ||= { t: 0, dur: 1.7, hit: 1.5, glint: true }; } else if (c & 2) { if (!u.atk) { u.combo++; u.atk = { t: 0, dur: .6, hit: .3 }; } } else if (!u.net.keep) u.atk = null; }
 function netMove(u, dt) {
-  const n = u.net; if (u.atk) u.atk.t += dt; u.crouch = lerp(u.crouch || 0, u.want === 1 ? 1 : 0, Math.min(1, dt * 9)); u.prone = lerp(u.prone || 0, u.want === 2 ? 1 : 0, Math.min(1, dt * 7)); if (u.friend && !u.puppet) { u.calmT += dt; if (u.calmT > 6) u.hp = Math.min(u.max, u.hp + 4 * dt); } if (!n?.length) return;
+  const n = u.net; if (u.atk) u.atk.t += dt; u.crouch = lerp(u.crouch || 0, u.want === 1 ? 1 : 0, Math.min(1, dt * 9)); u.prone = lerp(u.prone || 0, u.want === 2 ? 1 : 0, Math.min(1, dt * 7)); if (u.friend && !u.puppet) { u.calmT += dt; if (u.calmT > 6) u.hp = Math.min(u.max, u.hp + healing(u) * dt); } if (!n?.length) return;
   const t = vs.t - DELAY; while (n.length > 2 && n[1].t <= t) n.shift(); const a = n[0], b = n[1] || a, k = b.t > a.t ? clamp((t - a.t) / (b.t - a.t), 0, 1) : 1, old = u.pos.clone(), jump = a.p.distanceTo(b.p) > 6; u.pos.copy(jump ? b.p : a.p.clone().lerp(b.p, k)); u.yaw = turn(a.y, b.y, k);
-  if (dt > 0) { const v = u.pos.clone().sub(old).divideScalar(dt); if (v.length() > 20) v.set(0, 0, 0); u.vel.lerp(v.setY(0), Math.min(1, dt * 12)); } u.spd = Math.hypot(u.vel.x, u.vel.z); if (u.spd < .15) u.spd = 0;
+  if (dt > 0) { const v = u.pos.clone().sub(old).divideScalar(dt); if (v.length() > 27) v.set(0, 0, 0); u.vel.lerp(v.setY(0), Math.min(1, dt * 12)); } u.spd = Math.hypot(u.vel.x, u.vel.z); if (u.spd < .15) u.spd = 0;
 }
 // a hidden tab stops drawing, so keep the battle going slowly for the other player
 function wakeUp() { if (!vs) return; const now = performance.now(); let late = Math.min(1.5, (now - last) / 1000); if (late < .3) return; last = now; for (; late > 0 && vs; late -= 1 / 30) step(Math.min(late, 1 / 30)); }

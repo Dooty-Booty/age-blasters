@@ -1,4 +1,4 @@
-// The evolutions. base says how they fight: 'old' is swords, bows, horses and cannons; 'mod' is guns, scopes, jeeps and tanks.
+// The evolutions. base says how they fight: 'old' is swords, bows, horses and cannons; 'mod' is guns, scopes, jeeps and tanks. Only the modern one also has a motorcycle.
 // The others fight like one of those two, with their own looks, names and sounds.
 const face = t => bodyParts(t, false, 'archer').slice(10, 19); // nose, eyes, brows and beard
 const headBall = (c = SKIN) => P(ball(.37, 18, 12), c, [0, 1.58, 0], [0, 0, 0], { s: [1, .98, .95] });
@@ -105,8 +105,8 @@ const AGES = {
   pirate: { base: 'old', name: 'Pirates', about: 'Cutlasses, pistols, giant crabs and ship cannons.', swap: 'cutlass or pistol', hand: 'Cutlass', far: 'Pistol', ride: 'giant crab', gun: 'ship cannon', cards: ['Pirate', 'Pistol', 'Crab', 'Cannon'],
     kit: [['Pirate', 'Cutlass: damage 12, very fast. Every third cut hits all around you. Can block.'], ['Pistol pirate', 'Pistol: damage 59 close, 16 far. Who you hit blows up.'], ['Crab rider', 'Damage 25. Traps enemies in floating bubbles.'], ['Ship cannon', 'Damage 42. Calls a sea monster that grabs enemies.']],
     plain: [['Pirate', 'Cutlass and a small shield. Can block.'], ['Pistol pirate', 'Shoots a pistol from far away. Weak against gates.'], ['Crab rider', 'Very fast. Charge to knock enemies down.'], ['Ship cannon', 'Smashes gates and crowds. Rolls 10 metres at most.']] },
-  mod: { base: 'mod', name: 'Modern', about: 'M16s, snipers, jeeps and tanks.', swap: 'M16 or sniper', ride: 'jeep', gun: 'tank', cards: ['M16', 'Sniper', 'Jeep', 'Tank'],
-    kit: [['M16 soldier', 'M16: damage 10. Every eighth bullet explodes. Grenades.'], ['Sniper', 'Damage 85. The bullet jumps to 3 more enemies. Scope.'], ['Jeep', 'Damage 9, very fast. Drops mines behind you.'], ['Tank', 'Shell: damage 78. Breaks into 6 small bombs.']],
+  mod: { base: 'mod', name: 'Modern', about: 'M16s, snipers, jeeps, motorcycles and tanks.', swap: 'M16 or sniper', ride: 'jeep', gun: 'tank', cards: ['M16', 'Sniper', 'Jeep', 'Tank'],
+    kit: [['M16 soldier', 'M16: damage 10. Every eighth bullet explodes. Grenades.'], ['Sniper', 'Damage 85. The bullet jumps to 3 more enemies. Scope.'], ['Jeep', 'Damage 9, very fast. Drops mines behind you.'], ['Tank', 'Shell: damage 78. Breaks into 6 small bombs.'], ['Motorcycle', 'Damage 7. Every tenth bullet explodes.']],
     plain: [] },
   robot: { base: 'mod', name: 'Robots', about: 'Lasers, hover bikes and hover tanks.', swap: 'laser or sniper', ride: 'hover bike', gun: 'hover tank', cards: ['Robot', 'Sniper', 'Hover', 'Tank'],
     kit: [['Laser robot', 'Laser: damage 17. Lifts enemies up and slams them down.'], ['Laser sniper', 'Beam: damage 68. Makes enemies tiny and weak.'], ['Hover bike', 'Damage 16. Makes enemies dance.'], ['Hover tank', 'Damage 66. Makes a bubble where time goes slowly.']],
