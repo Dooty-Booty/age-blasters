@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Age Blasters: free 3D battle game to play with friends</title>
-<meta name="description" content="Free 3D battle game in your browser. Play alone or with up to 5 friends, on a laptop or phone. 25 maps, 10 game modes, from cavemen to robots. No download.">
+<meta name="description" content="Free 3D battle game in your browser. Play alone or with up to 5 friends, on a laptop or phone. 25 maps, 12 game modes, from cavemen and ninjas to robots. No download.">
 <link rel="canonical" href="https://dooty-booty.github.io/age-blasters/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Age Blasters">
 <meta property="og:title" content="Age Blasters: free 3D battle game to play with friends">
-<meta property="og:description" content="Free 3D battle game in your browser. Play alone or with up to 5 friends, on a laptop or phone. 25 maps, 10 game modes, from cavemen to robots. No download.">
+<meta property="og:description" content="Free 3D battle game in your browser. Play alone or with up to 5 friends, on a laptop or phone. 25 maps, 12 game modes, from cavemen and ninjas to robots. No download.">
 <meta property="og:url" content="https://dooty-booty.github.io/age-blasters/">
 <meta property="og:image" content="https://dooty-booty.github.io/age-blasters/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Age Blasters", "url": "https://dooty-booty.github.io/age-blasters/", "image": "https://dooty-booty.github.io/age-blasters/preview.jpg", "description": "Free 3D battle game in your browser. Play alone or with up to 5 friends, on a laptop or phone. 25 maps, 10 game modes, from cavemen to robots. No download.", "genre": ["Action", "Shooter"], "gamePlatform": ["Web browser", "Android"], "applicationCategory": "Game", "operatingSystem": "Any", "playMode": ["SinglePlayer", "MultiPlayer"], "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<meta name="claude:search" content="Age Blasters, a first-person 3D cartoon battle game played in the browser. Break the enemy gate, fight through the hall and up the stairs past royal guards, capture the king and carry him home, then defend his cage when a stronger army comes to free him. Play as cavemen, knights, pirates, a modern army or future robots. Fight with M16s, tower snipers, jeeps and tanks from the first round, against an army from the same evolution. Play alone, or with up to five friends in two teams, each on their own screen, with a room code or an invite link. Choose crazy weapons in Settings and every weapon gets its own trick: robot lasers lift enemies up and slam them down, pistols turn them into bombs, krakens grab them and hover bikes make them dance. Pick from 25 maps with hills and pits, each with its own goal, such as king of the hill, capture the flag, push the cart or the floor is lava. Buy and place 15 traps, such as spikes, a magic door, a disco floor or a chicken box. Every evolution also has its own special weapons, and powerups freeze enemies, turn them into chickens or call down meteors. Slide while you run and take cover behind rocks and sandbags. Send troops with cards, command your army and buy upgrades between rounds.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Age Blasters", "url": "https://dooty-booty.github.io/age-blasters/", "image": "https://dooty-booty.github.io/age-blasters/preview.jpg", "description": "Free 3D battle game in your browser. Play alone or with up to 5 friends, on a laptop or phone. 25 maps, 12 game modes, from cavemen and ninjas to robots. No download.", "genre": ["Action", "Shooter"], "gamePlatform": ["Web browser", "Android"], "applicationCategory": "Game", "operatingSystem": "Any", "playMode": ["SinglePlayer", "MultiPlayer"], "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<meta name="claude:search" content="Age Blasters, a first-person 3D cartoon battle game played in the browser. Break the enemy gate, fight through the hall and up the stairs past royal guards, capture the king and carry him home, then defend his cage when a stronger army comes to free him. Play as cavemen, knights, pirates, ninjas, a modern army or future robots. Fight with M16s, tower snipers, jeeps and tanks from the first round, against an army from the same evolution. Play alone, or with up to five friends in two teams, each on their own screen, with a room code or an invite link. Choose crazy weapons in Settings and every weapon gets its own trick: robot lasers lift enemies up and slam them down, pistols turn them into bombs, krakens grab them and hover bikes make them dance. Pick from 25 maps with hills and pits, each with its own goal, such as king of the hill, capture the flag, push the cart or the floor is lava. Buy and place 15 traps, such as spikes, a magic door, a disco floor or a chicken box. Every evolution also has its own special weapons, and powerups freeze enemies, turn them into chickens or call down meteors. Slide while you run and take cover behind rocks and sandbags. Send troops with cards, command your army and buy upgrades between rounds.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#16202e">
 <link rel="manifest" href="manifest.webmanifest">
@@ -82,7 +82,21 @@ body.aim,body.aim *{cursor:none!important}body.aim #tools *,body.aim #gear,body.
 #rn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(620px,calc(100vw - 40px))}#rn div{background:var(--stone);color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:8px 6px;display:grid;gap:2px}#rn b{font:900 32px/1 "Londrina Solid",Impact,sans-serif;color:#b3281a}#rn span{font-size:14px;line-height:1.2}#rp{margin:0;max-width:56ch}
 #rw{width:min(760px,calc(100vw - 40px));overflow-x:auto;touch-action:pan-x pan-y}#rw:has(table:empty){display:none}#rt{width:100%;border-collapse:collapse;font-size:16px}#rt th{color:var(--gold);font:900 17px/1.2 "Londrina Solid",Impact,sans-serif;padding:4px 8px}#rt td{padding:5px 8px;border-top:2px solid #fff3;font-variant-numeric:tabular-nums}#rt :first-child{text-align:left}#rt .me td{background:#ffc93c33;font-weight:700}#rb{position:sticky;bottom:0}
 #blind{position:absolute;inset:0;background:#10141c;display:grid;place-content:center;text-align:center;font-size:clamp(22px,4vw,40px);padding:24px}#dead.watch{background:none;align-content:end;padding-bottom:12vh}#dead.watch h2{font-size:30px}
-body.bare #cards,body.bare #tW,body.bare #tT,body.bare #tQ,body.bare #tG,body.prop #cross,body.prop #tB,body.prop #tR,body.prop #tC,body.prop #tP,body.prop #wt{display:none!important}#vl.all{grid-template-columns:1fr}
+body.bare #cards,body.bare #tW,body.bare #tT,body.bare #tQ,body.bare #tG,body.race #cards,body.race #tW,body.race #tT,body.race #tQ,body.race #tG,body.race #tB,body.race #tR,body.race #tC,body.race #tP,body.race #cross,body.prop #cross,body.prop #tB,body.prop #tR,body.prop #tC,body.prop #tP,body.prop #wt{display:none!important}#vl.all{grid-template-columns:1fr}
+#vols{display:grid;grid-template-columns:auto min(260px,50vw) 48px;align-items:center;gap:4px 14px;font-size:18px;text-align:left}#vols input{width:100%;height:34px;accent-color:var(--gold);cursor:pointer}
+/* quick messages */
+#feed{position:fixed;left:74px;top:96px;display:grid;gap:4px;justify-items:start;pointer-events:none;z-index:6}#feed div{background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:12px;padding:3px 11px;font:600 15px/1.35 Fredoka,sans-serif}
+#emo{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);z-index:6;display:grid;grid-template-columns:repeat(4,auto);gap:7px;padding:10px;background:#16202ef2;border:3px solid var(--ink);border-radius:14px}#emo button{font-size:18px;padding:8px 14px;background:var(--stone);white-space:nowrap}
+#ra,#rb #ra{background:var(--gold)}#ra:disabled{opacity:.7;cursor:default}
+/* learn to play */
+#lnd{background:#16202ecc}@media(max-height:370px){#title svg{display:none}}#lnp{max-width:560px;margin:0 auto}#lrn{position:absolute;top:96px;left:50%;transform:translateX(-50%);width:min(560px,calc(100vw - 32px));background:#16202ee6;border:3px solid var(--gold);border-radius:14px;padding:10px 16px;text-align:center;box-sizing:border-box}#lrn[hidden]{display:none}#lrs{color:var(--gold);font-size:17px}#lrn p{margin:2px 0 0;font:600 19px/1.35 Fredoka,sans-serif;color:#fff;text-shadow:none}#lrx{display:none;pointer-events:auto}.touch #lrx,#hud.touch #lrx{display:inline-block;font-size:16px;padding:4px 14px;min-height:36px;margin-top:6px}body.learn #goal,body.learn #cards,body.learn #low,body.learn #side,body.learn #ob2,body.learn #msg{display:none!important}@media(max-height:480px){#lrn{top:52px;padding:6px 12px;width:min(440px,calc(100vw - 360px))}#lrn p{font-size:15px}#lrs{font-size:14px}}
+/* the dragon */
+#drb{position:absolute;left:50%;top:88px;width:min(360px,50vw);transform:translateX(-50%)}#drb i{background:#8a4fd8}
+@media(max-height:480px){#drb{top:71px;height:17px}#drb b{font-size:13px;line-height:13px}}
+/* building */
+#bds{margin:0}#bdt button{display:flex;align-items:center;gap:6px;font-size:18px;padding:6px 12px}#bdt svg,#bdg svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}#bd{background:#58a63a;border:3px solid var(--ink);border-radius:14px;padding:8px 12px;display:grid;gap:6px;width:min(520px,calc(100vw - 30px));background-image:linear-gradient(90deg,#0000 44%,#c09a62 44% 56%,#0000 56%)}#bd i{font:600 14px/1.2 Fredoka,sans-serif;text-shadow:0 1px 3px #000}#bdg{display:grid;grid-template-columns:repeat(3,1fr) .7fr repeat(3,1fr);gap:6px}#bdg button{min-height:46px;height:46px;padding:0;display:grid;place-content:center;background:#ffffff40;border:2.5px dashed #ffffffb0;border-radius:10px;box-shadow:none}#bdg .has{background:var(--stone);border:2.5px solid var(--ink);color:var(--ink)}#bdg button:disabled{opacity:.25}
+/* level, tasks and looks */
+#pf{background:#16202ef7;gap:10px}#pf h3{margin:0}#pfx{width:min(460px,80vw)}#pft{display:grid;gap:6px;width:min(560px,calc(100vw - 30px))}#pft div{display:flex;justify-content:space-between;align-items:center;gap:14px;background:var(--stone);color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:6px 14px;text-align:left;font-size:17px}#pft b{font:900 19px/1.1 "Londrina Solid",Impact,sans-serif;color:#234f97;white-space:nowrap}#pft .done{background:#bfe3a6}#pft .done b{color:#1f6b34}#pfc h3{grid-column:1/-1;margin-top:8px;font:900 26px/1 "Londrina Solid",Impact,sans-serif;color:var(--gold)}#pfc .card h3{color:var(--ink);font-size:19px;margin:0}#pfc .card span{display:none}#pfc .card img{height:88px}#pfz{position:sticky;bottom:0;z-index:1}body:has(#pf:not([hidden])) #gear{display:none}
 /* touch */
 #touch{position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);pointer-events:none}
 #stick{position:absolute;left:18px;bottom:172px;width:112px;height:112px;border-radius:50%;border:4px solid #fffd;box-shadow:0 0 6px #0007,inset 0 0 6px #0005;pointer-events:auto;touch-action:none}
@@ -92,7 +106,7 @@ body.bare #cards,body.bare #tW,body.bare #tT,body.bare #tQ,body.bare #tG,body.pr
 #touch svg,#leg svg{width:calc(var(--w,54px)*.56);height:calc(var(--w,54px)*.56);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 1px #0008)}#touch .on svg,#touch #tJ svg,#touch .hint svg{filter:none}
 #tG b{position:absolute;right:-5px;top:-5px;min-width:20px;height:20px;border-radius:10px;background:#fff;color:#1d1a22;font:900 15px/20px "Londrina Solid",Impact,sans-serif;text-align:center}
 #tA{--w:86px;right:18px;bottom:176px}#tB{--w:60px;right:114px;bottom:170px}#tC{right:114px;bottom:240px}#tP{right:176px;bottom:206px}#tJ{right:34px;bottom:274px}#tE{right:100px;bottom:304px}#tR{--w:48px;right:166px;bottom:272px}#tG{--w:48px;right:36px;bottom:342px}#tQ{--w:50px;left:18px;bottom:300px}#tO{--w:50px;left:80px;bottom:300px}#tW{--w:50px;left:18px;bottom:360px}#touch #tW{color:#ffc93c;border-color:#ffc93c}
-.maps h3{grid-column:1/-1;margin:8px 0 0}.maps .card img{height:auto;aspect-ratio:150/96;object-fit:cover}.maps .card.sel b{color:#1d1a22}#mpx,#mdx{position:sticky;bottom:0;z-index:1}body:has(#mps:not([hidden])) #gear,body:has(#mds:not([hidden])) #gear,body:has(#abt:not([hidden])) #gear,body:has(#res:not([hidden])) #gear{display:none}#title .pick button.alt{background:var(--stone)}.alt{background:var(--stone)}.tag.mine{background:var(--red);color:#fff}#tT{--w:50px;left:80px;bottom:360px}#touch #tT{color:#ff9a7a;border-color:#ff9a7a}
+.maps h3{grid-column:1/-1;margin:8px 0 0}.maps .card img{height:auto;aspect-ratio:150/96;object-fit:cover}.maps .card.sel b{color:#1d1a22}#mpx,#mdx{position:sticky;bottom:0;z-index:1}body:has(#mps:not([hidden])) #gear,body:has(#mds:not([hidden])) #gear,body:has(#abt:not([hidden])) #gear,body:has(#res:not([hidden])) #gear{display:none}#title .pick button.alt{background:var(--stone)}.alt{background:var(--stone)}.tag.mine{background:var(--red);color:#fff}#tT{--w:50px;left:80px;bottom:360px}#tY{--w:50px;left:142px;bottom:360px}#touch #tT{color:#ff9a7a;border-color:#ff9a7a}
 .touch #tools button{background:#0003;border:2.5px solid #fffd;border-radius:50%}
 #set{background:#16202ef2}#set h3{margin:4px 0 0;font:900 24px/1 "Londrina Solid",Impact,sans-serif;color:var(--gold)}#set p{margin:0;max-width:56ch;font-size:15px}
 #ages button{display:grid;justify-items:center;gap:2px;padding:4px 12px 8px;min-width:88px}#ages img{width:78px;height:52px;object-fit:cover;pointer-events:none}
@@ -102,7 +116,7 @@ body:has(#set:not([hidden])) #gear{display:none}body:has(#tools:not([hidden])) #
 body.touch:has(#tools:not([hidden])) #gear{background:#0003;border:2.5px solid #fffd;border-radius:50%}#shop h2,#vs h2{max-width:calc(100vw - 40px)}#shop{padding-top:64px}
 .touch #keys,.touch #side{display:none}
 @media(max-width:1100px){#keys{bottom:auto;top:118px;font-size:12px}#side{bottom:210px}}
-@media(max-width:640px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}#rn b{font-size:26px}#rt{font-size:14px}#rt th{font-size:14px}#rt td,#rt th{padding:4px 5px}.pows{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:repeat(2,minmax(0,1fr))}.card img{height:84px}#top{gap:6px}.lab{font-size:15px}#goal{font-size:18px}.send{width:62px;height:92px}.send img{height:54px}.send span{font-size:14px}#cards{gap:6px}#dead .row{grid-template-columns:repeat(4,minmax(0,1fr))}#dead .card img{height:50px}#dead .card h3{font-size:16px}#keys,#side{display:none}}
+@media(max-width:640px){#emo{grid-template-columns:repeat(2,auto);bottom:240px}#feed{top:120px}.modes{grid-template-columns:repeat(2,minmax(0,1fr))}#rn b{font-size:26px}#rt{font-size:14px}#rt th{font-size:14px}#rt td,#rt th{padding:4px 5px}.pows{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:repeat(2,minmax(0,1fr))}.card img{height:84px}#top{gap:6px}.lab{font-size:15px}#goal{font-size:18px}.send{width:62px;height:92px}.send img{height:54px}.send span{font-size:14px}#cards{gap:6px}#dead .row{grid-template-columns:repeat(4,minmax(0,1fr))}#dead .card img{height:50px}#dead .card h3{font-size:16px}#keys,#side{display:none}}
 .touch .down #low,.touch .down #goal{display:none}#go{position:sticky;bottom:0;z-index:1}
 @media(max-height:520px){
  #title{align-content:center;gap:10px;padding:10px}#title svg{width:84px;margin-bottom:-4px}#title .pick{gap:8px}#title .pick button{font-size:17px;padding:7px 12px}#title h1{font-size:60px}#title p{max-width:62ch;font-size:15px;line-height:1.3}
@@ -113,7 +127,7 @@ body.touch:has(#tools:not([hidden])) #gear{background:#0003;border:2.5px solid #
  #low{bottom:6px;gap:3px}#low .bar{width:200px;height:20px}#cards{gap:5px;margin-top:1px}.send{width:50px;height:56px;border-radius:9px;padding-bottom:3px}.send img{top:5px;left:-3px;width:calc(100% + 6px);height:34px}.send i{font-size:13px;padding:2px 6px}.send span{font-size:12px}
  #keys{display:none}#act{top:54%}#use{font-size:19px}.tag{font-size:14px}
  #stick{bottom:22px;width:112px;height:112px}
- #tA{bottom:38px}#tB{bottom:20px}#tC{bottom:88px}#tP{right:178px;bottom:92px}#tJ{bottom:136px}#tE{right:100px;bottom:152px}#tR{right:166px;bottom:156px}#tG{bottom:200px}#tQ{bottom:150px}#tO{bottom:150px}#tW{left:142px;bottom:150px}#tT{left:142px;bottom:92px}
+ #tA{bottom:38px}#tB{bottom:20px}#tC{bottom:88px}#tP{right:178px;bottom:92px}#tJ{bottom:136px}#tE{right:100px;bottom:152px}#tR{right:166px;bottom:156px}#tG{bottom:200px}#tQ{bottom:150px}#tO{bottom:150px}#tW{left:142px;bottom:150px}#tT{left:142px;bottom:92px}#tY{left:200px;bottom:150px}#emo{bottom:70px}#feed{top:80px}
  .pows{gap:6px;grid-template-columns:repeat(5,minmax(0,1fr))}.pows .card{padding:4px;font-size:11.5px;line-height:1.12;gap:1px}.pows .card h3{font-size:16px}.pows .card b{font-size:15px}.pows svg{width:22px;height:22px}#pow,#trp,#mps{gap:6px;padding:8px 12px}#pow h2,#trp h2,#mps h2{font-size:24px}#ph,#pt,#tph,#tpt{font-size:18px}#px,#tpx,#mpx{font-size:18px;padding:6px 18px}
  #mds,#res{gap:6px;padding:8px 12px}#mds h2,#res h2{font-size:26px}.modes{grid-template-columns:repeat(4,minmax(0,1fr))}.modes .card{min-height:78px}#mdx,#rb button{font-size:18px;padding:6px 18px}#rn{gap:6px;grid-template-columns:repeat(8,minmax(0,1fr));width:min(800px,calc(100vw - 30px))}#rn div{padding:4px 2px}#rn b{font-size:22px}#rn span{font-size:11.5px}#rt{font-size:14px}#rt td{padding:2px 8px}#rt th{font-size:15px;padding:1px 8px}
  #ages button{min-width:80px;padding:2px 8px 6px!important}#ages img{width:66px;height:44px}#set{gap:5px}#sb{position:absolute;right:12px;top:12px;font-size:18px;padding:8px 18px}#set h3{font-size:20px}#set p{max-width:90ch;font-size:14px}#set .pick button{font-size:17px;padding:8px 16px}#gear{font-size:17px;padding:4px 12px}body:has(#tools:not([hidden])) #gear{right:68px;width:46px;height:46px;min-height:0}body:has(#tools:not([hidden])) #gear svg{width:26px;height:26px}#shop{padding-top:12px}
@@ -129,6 +143,8 @@ body.touch:has(#tools:not([hidden])) #gear{background:#0003;border:2.5px solid #
   <div><div class="bar" id="eb"><i></i><b></b></div><div class="lab" id="rd"></div></div>
  </div>
  <div id="goal" class="lab"></div>
+ <div class="tag" id="lrg" hidden></div><div id="lrn" hidden><b id="lrs"></b><p id="lrt" role="status"></p><button id="lrx">Skip</button></div>
+ <div class="bar" id="drb" hidden><i></i><b></b></div><div class="tag mine" id="drt" hidden></div>
  <div id="blind" class="big" hidden></div><div id="scope" hidden></div><div id="cross" hidden></div><div id="msg" class="big"></div><div id="nums"></div>
  <div class="tag" id="kT" hidden></div><div class="tag" id="kU" hidden></div><div class="tag" id="kH" hidden></div><div class="tag" id="kF" hidden>Your friend</div>
  <div id="act"><div id="use" class="lab"></div><div class="bar" id="grab" hidden><i></i></div></div>
@@ -136,22 +152,24 @@ body.touch:has(#tools:not([hidden])) #gear{background:#0003;border:2.5px solid #
  <div id="low"><div class="lab" id="cov" hidden>In cover</div><div class="lab" id="buf"></div><div class="lab" id="s0"></div><div class="bar" id="hp"><i></i><b></b></div><div id="cards"></div></div>
  <div id="keys">WASD move · Shift run · Space jump<br>Left click attack · Right click block<br>1 to 5 cards · E use or grab · Q sword or bow<br>Z attack · X guard king · C follow me</div>
 </div>
-<div id="touch" hidden><div id="stick"><i></i></div><button id="tC"></button><button id="tP"></button><button id="tA">Attack</button><button id="tB">Block</button><button id="tJ">Jump</button><button id="tE">Use</button><button id="tQ">Swap</button><button id="tO">Army</button><button id="tW">Powers</button><button id="tT">Traps</button><button id="tR">Reload</button><button id="tG">Bomb</button></div>
+<div id="touch" hidden><div id="stick"><i></i></div><button id="tC"></button><button id="tP"></button><button id="tA">Attack</button><button id="tB">Block</button><button id="tJ">Jump</button><button id="tE">Use</button><button id="tQ">Swap</button><button id="tO">Army</button><button id="tW">Powers</button><button id="tT">Traps</button><button id="tR">Reload</button><button id="tG">Bomb</button><button id="tY">Say</button></div>
 <div id="tools" hidden><button id="cam" aria-label="See yourself from behind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/></svg></button><button id="lv" aria-label="Leave the game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H4v18h9M9 12h12M16.500 7.500 21 12l-4.500 4.500"/></svg></button><button id="pz" aria-label="Pause"></button></div>
 <section class="panel" id="title">
  <div><svg viewBox="0 0 120 110" fill="#fff" aria-hidden="true"><path d="M4 106q56-8 112 0zM22 104V62l-4-3v-8h4l6-19 6 19h4v8l-3 3v8h8V48l-4-4v-8h4l0-6 13-30 1 0 13 30v6h4v8l-4 4v22h8v-8l-3-3v-8h4l6-19 6 19h4v8l-4 3v42H72V90q-9-15-18 0v14z"/></svg>
  <h1>AGE BLASTERS</h1></div>
  <p id="tp">Break their gate, fight your way inside and capture their king upstairs. Then keep him locked up when they come back for him.</p>
  <button id="play">Loading…</button>
- <div class="pick"><button id="md" class="alt">Game modes</button><button id="mt" class="alt">Choose a map</button><button id="fr" class="alt">Play with friends</button><button id="lt" class="alt">Bots: Medium</button><button id="ab" class="alt">About the game</button></div>
+ <div class="pick"><button id="lb" class="alt">Learn to play</button><button id="md" class="alt">Game modes</button><button id="mt" class="alt">Choose a map</button><button id="fr" class="alt">Play with friends</button><button id="lt" class="alt">Bots: Medium</button><button id="pfb" class="alt"></button><button id="ab" class="alt">About the game</button></div>
 </section>
-<section class="panel" id="shop" hidden><h2 id="sh"></h2><p id="ss"></p><p class="big" id="purse"></p><div class="pick"><button id="mpb" class="alt"></button><button id="ls" class="alt"></button></div><div class="row" id="cls"></div><div class="row" id="ups"></div><h3 id="pt" class="big"></h3><div class="pows" id="pw"></div><h3 id="tpt" class="big"></h3><div class="pows" id="tpw"></div><div class="pick"><button data-place="field">Start on the battlefield</button><button data-place="castle">Start inside our castle</button></div><button id="go"></button><button id="sl" class="alt">Leave the game</button></section>
+<section class="panel" id="lnd" hidden><h2>Well done, you can play!</h2><p id="lnp"></p><button id="lng">Start a real battle</button><button id="lnb" class="alt">Back to the start</button></section>
+<section class="panel" id="pf" hidden><h2 id="pfl"></h2><div class="bar" id="pfx"><i></i><b></b></div><h3 class="big">Today's tasks</h3><div id="pft"></div><div class="pows" id="pfc"></div><button id="pfz">Back</button></section>
+<section class="panel" id="shop" hidden><h2 id="sh"></h2><p id="ss"></p><p class="big" id="purse"></p><div class="pick"><button id="mpb" class="alt"></button><button id="ls" class="alt"></button></div><div class="row" id="cls"></div><div class="row" id="ups"></div><h3 class="big">Build in front of your castle</h3><div id="bdt" class="pick"></div><p id="bds"></p><div id="bd"><i>Their castle is this way</i><div id="bdg"></div><i>Our gate</i></div><h3 id="pt" class="big"></h3><div class="pows" id="pw"></div><h3 id="tpt" class="big"></h3><div class="pows" id="tpw"></div><div class="pick"><button data-place="field">Start on the battlefield</button><button data-place="castle">Start inside our castle</button></div><button id="go"></button><button id="sl" class="alt">Leave the game</button></section>
 <section class="panel" id="dead" hidden><h2 id="dt"></h2><div class="row" id="dc"></div><div class="pick"><button data-place="field">Start on the battlefield</button><button data-place="castle">Start inside our castle</button></div></section>
 <section class="panel" id="vs" hidden><h2 id="vh"></h2><p id="vp" role="status"></p><p class="big" id="vc" hidden></p>
  <label id="vnl">Your name <input id="vn" maxlength="12" autocomplete="off" spellcheck="false" placeholder="Player"></label>
  <button id="vm">Make a room</button>
  <form id="vj"><label for="vi">Or type your friend's code</label><div><input id="vi" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE"><button>Join</button></div></form>
- <div id="vl" hidden></div><div id="vq" hidden><button id="vo" class="alt">Game: Big battle</button><button id="vg">Start the battle</button><button id="vmp" class="alt">Choose a map</button><button id="vlv" class="alt">Bots: Medium</button><button id="vt">Change team</button><button id="vk" class="alt">Send invite link</button></div>
+ <div id="vl" hidden></div><div id="vq" hidden><button id="vo" class="alt">Game: Big battle</button><button id="vg">Start the battle</button><button id="vmp" class="alt">Choose a map</button><button id="vlv" class="alt">Bots: Medium</button><button id="vt">Change team</button><button id="vk" class="alt">Send invite link</button><button id="vy" class="alt">Quick message</button></div>
  <button id="vb" class="alt">Back</button></section>
 <section class="panel" id="over" hidden><h2 id="oh">Paused</h2><p id="op">The battle is waiting for you.</p><button id="ob1">Keep fighting</button><button id="ob4">Leave the game</button><button id="ob2">Change my plan</button><button id="ob3">Settings</button><button id="snd">Sound on</button></section>
 <section class="panel" id="pow" hidden><h2>Powerups</h2><p class="big" id="ph"></p><div class="pows" id="pc"></div><button id="px" class="alt">Back to the battle</button></section>
@@ -159,29 +177,42 @@ body.touch:has(#tools:not([hidden])) #gear{background:#0003;border:2.5px solid #
 <section class="panel" id="mps" hidden><h2>Choose a map</h2><div class="pows maps" id="mpc"></div><button id="mpx" class="alt">Back</button></section>
 <section class="panel" id="abt" hidden><h2>About Age Blasters</h2>
 <p>Age Blasters is a free 3D battle game that runs in your browser. There is nothing to download and you don't need an account.</p>
-<p>Break the enemy gate, climb the stairs, grab their king and carry him home. Every fighter has a strength and a weakness. Fight as cavemen, knights, pirates, modern soldiers or robots, each with their own weapons.</p>
-<p>There are 25 maps and 10 game modes besides the big battle: 1 against 1, 2 against 2, everyone for themselves, gun game, one shot, survive the waves, hide and seek, last one standing, tournament and ranked.</p>
+<p>Break the enemy gate, climb the stairs, grab their king and carry him home. Every fighter has a strength and a weakness. Fight as cavemen, knights, pirates, ninjas, modern soldiers or robots, each with their own weapons.</p>
+<p>There are 25 maps and 12 game modes besides the big battle: 1 against 1, 2 against 2, everyone for themselves, gun game, one shot, survive the waves, hide and seek, last one standing, tournament, ranked, infection and a motorcycle race.</p>
 <p>Play alone against the computer, or make a room and send the link to up to 5 friends. It works on a laptop with keyboard and mouse, and on an Android phone with touch buttons.</p>
 <h3 class="big">Strengths and weaknesses</h3><div id="abe"></div>
 <button id="abx" class="alt">Back</button></section>
 <section class="panel" id="mds" hidden><h2>Choose a game</h2><div class="pows modes" id="mdc"></div><button id="mdx" class="alt">Back</button></section>
-<section class="panel" id="res" hidden><h2 id="rh"></h2><p id="rp"></p><div id="rn"></div><div id="rw"><table id="rt"></table></div><div class="pick" id="rb"><button id="ra">Play again</button><button id="rc">Continue</button></div></section>
+<section class="panel" id="res" hidden><h2 id="rh"></h2><p id="rp"></p><div id="rn"></div><div id="rw"><table id="rt"></table></div><div class="pick" id="rb"><button id="ra">Play again</button><button id="rc">Continue</button><button id="ry" class="alt">Quick message</button></div></section>
 <section class="panel" id="set" hidden><h2>Settings</h2>
  <h3>Controls</h3><div class="pick"><button data-ctl="phone">Phone: touch buttons</button><button data-ctl="laptop">Laptop: keys and mouse</button></div><div id="leg"></div>
  <h3>Camera</h3><div class="pick"><button data-view="first">First person</button><button data-view="third">Third person</button></div>
+ <h3>Sound</h3><div id="vols"><label for="rm">Music</label><input id="rm" type="range" min="0" max="100" step="5"><b id="rmt"></b><label for="rv">Sounds</label><input id="rv" type="range" min="0" max="100" step="5"><b id="rvt"></b></div>
  <h3>Bots</h3><div class="pick"><button data-level="easy"></button><button data-level="medium"></button><button data-level="hard"></button><button data-level="super"></button></div><p id="lvt"></p>
+ <h3>Weather</h3><div class="pick"><button data-wea="on">Changing</button><button data-wea="off">Always clear</button></div><p id="wet"></p>
  <h3>Weapons</h3><div class="pick"><button data-arms="normal">Normal</button><button data-arms="crazy">Crazy</button></div><p id="art"></p>
  <h3>Evolution</h3><div class="pick" id="ages"></div><p id="evt"></p>
  <button id="sb">Done</button></section>
+<div id="feed" role="status"></div><div id="emo" hidden></div>
 <button id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.200"/><path d="M10 2.500h4l.6 2.900 2 1.100 2.800-1 2 3.500-2.200 1.900v2.200l2.200 1.900-2 3.500-2.800-1-2 1.100-.6 2.900h-4l-.6-2.900-2-1.100-2.800 1-2-3.500 2.200-1.900v-2.200L2.600 9l2-3.500 2.800 1 2-1.100z"/></svg><span>Settings</span></button>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="models.js?v=26"></script>
-<script src="ages.js?v=26"></script>
-<script src="powers.js?v=26"></script>
-<script src="maps.js?v=26"></script>
-<script src="goals.js?v=26"></script>
-<script src="modes.js?v=26"></script>
-<script src="traps.js?v=26"></script>
-<script src="game.js?v=26"></script>
-<script src="versus.js?v=26"></script>
+<script src="models.js?v=27"></script>
+<script src="ages.js?v=27"></script>
+<script src="powers.js?v=27"></script>
+<script src="maps.js?v=27"></script>
+<script src="goals.js?v=27"></script>
+<script src="modes.js?v=27"></script>
+<script src="modes2.js?v=27"></script>
+<script src="race.js?v=27"></script>
+<script src="traps.js?v=27"></script>
+<script src="ninja.js?v=27"></script>
+<script src="game.js?v=27"></script>
+<script src="versus.js?v=27"></script>
+<script src="social.js?v=27"></script>
+<script src="music.js?v=27"></script>
+<script src="profile.js?v=27"></script>
+<script src="weather.js?v=27"></script>
+<script src="build.js?v=27"></script>
+<script src="dragon.js?v=27"></script>
+<script src="learn.js?v=27"></script>
 </body></html>
