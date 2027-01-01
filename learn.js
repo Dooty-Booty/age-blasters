@@ -28,4 +28,4 @@ function learnTick(dt) {
   const at = q.at().clone(), d = Math.hypot(at.x - player.pos.x, at.z - player.pos.z); if (!L.beam) { L.beam = new T.Mesh(new T.CylinderGeometry(.9, .9, 9, 20, 1, true).translate(0, 4.5, 0), beamMat); scene.add(L.beam); } L.beam.position.copy(at); const w = (1 + Math.sin(time * 4) * .08) * (q.ok && d < 6 ? .4 : 1); L.beam.scale.set(w, 1, w); L.beam.visible = L.n !== 2 && L.n !== 5 && !(q.ok && d < 2.5); pin($('lrg'), at.setY(at.y + 2.6)); $('lrg').textContent = Math.round(d) + ' m';
   if (q.ok ? q.ok() : d < 1.9) nextLesson();
 }
-$('lb').onclick = startLearn; $('lrx').onclick = () => leaveMatch();
+dressLearn(); $('lb').onclick = startLearn; $('lrx').onclick = () => leaveMatch();

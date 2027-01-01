@@ -65,7 +65,7 @@ try { const s = JSON.parse(localStorage.getItem('castle-war')); if (s && s.up) {
 // Friend battle: vs is set while two players are connected (see versus.js). One player's computer runs the battle; the other one's shows it.
 let vs = null; const guest = () => !!vs && vs.role === 'g' && vs.on, duel = () => !!vs && vs.on;
 const caged = () => save.captive && kingMap(); // their king sits in our cage; that only matters on the valley map
-const store = () => { if (duel() || learn) return; try { localStorage.setItem('castle-war', JSON.stringify(save)); } catch {} };
+const store = () => { if (duel() || document.body.classList.contains('learn')) return; try { localStorage.setItem('castle-war', JSON.stringify(save)); } catch {} };
 
 // ---------- scene ----------
 const renderer = new T.WebGLRenderer({ canvas: $('c'), antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -790,7 +790,7 @@ function step(dt) {
 }
 renderer.autoClear = false; function draw() { renderer.clear(); renderer.render(scene, camera); if ((state === 'play' || paused()) && !third()) { renderer.clearDepth(); renderer.render(hands.scene, handCam); } }
 mood(save.round); dressMap(); covers = []; cover.mesh.visible = false; dressCards(); forts.us.cage.visible = false; resetForts();
-let last = performance.now(); function frame(now) { requestAnimationFrame(frame); const dt = clamp((now - last) / 1000, 0, .05); tune((now - last) / 1000); last = now; edgeTurn(dt); step(dt); draw(); } requestAnimationFrame(frame);
+let last = performance.now(); function frame(now) { requestAnimationFrame(frame); const dt = clamp((now - last) / 1000, 0, .05); tune((now - last) / 1000); last = now; edgeTurn(dt); step(dt); draw(); } addEventListener('DOMContentLoaded', () => { last = performance.now(); requestAnimationFrame(frame); }); // the files after this one have to be there first
 // If the phone is too slow, draw fewer pixels first, then drop the shadows.
 let slowT = 0, slowN = 0, level = 0; function tune(d) { if (!touch || state !== 'play' || d > .5 || d <= 0) return; slowT += d; if (++slowN < 90) return; const avg = slowT / slowN; slowT = slowN = 0; if (avg < .027 || level > 2) return; level++; if (level < 3) { renderer.setPixelRatio(Math.min(devicePixelRatio, level === 1 ? 1.05 : .8)); resize(); } else { renderer.shadowMap.enabled = false; scene.traverse(o => { if (o.isLight) o.castShadow = false; if (o.material) for (const m of [o.material].flat()) m.needsUpdate = true; }); } }
 window.castleWar = { step, draw, input, keys, forts, kings, startRound, spawn, damage, disarm, hitGate, takeKing, setType, addMount, playCard, way, zone, W, loc, renderer, camera, hands, get units() { return units; }, get player() { return player; }, get state() { return state; }, get save() { return save; }, get blades() { return blades; }, get mounts() { return mounts; }, get supplies() { return supplies; }, set supplies(v) { supplies = v; }, get order() { return order; }, get covers() { return covers; }, get armyLeft() { return armyLeft; }, set armyLeft(v) { armyLeft = v; }, get shots() { return shots; }, usePower, equip, swapWeapon, afflict, get zones() { return zones; }, get gs() { return gs; }, get traps() { return traps; }, useTrap, ground, room, solidAt, sees, want, takePerch, grenade, reload, victory, set yaw(v) { camYaw = v; }, set pitch(v) { camPitch = v; } };
