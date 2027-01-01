@@ -4,12 +4,12 @@ const SKIES = ['clear', 'rain', 'fog', 'night'], DRY = ['moon', 'cave', 'toy']; 
 let sky2 = 0, skyT = 0, wetK = 0, fogK = 0, darkK = 0, skyWas = '', dropsM = null, rainT = 0;
 const canWeather = () => opt.wea !== 'off' && !DRY.includes(MAP.look), snowy = () => MAP.look === 'snow', isNight = () => LOOKS2[MAP.look]?.sky === 4 || !MAP.look && save.round % 5 === 4;
 function newSky(first) { const L = [1, 2, 3].filter(k => k !== sky2 && !(k === 3 && isNight())); sky2 = first ? Math.random() < .35 ? pick(L) : 0 : sky2 && Math.random() < .55 ? 0 : pick(L); skyT = first && !sky2 ? rand(30, 55) : rand(50, 85); }
-function startSky() { if (guest()) return; sky2 = 0; if (canWeather()) newSky(true); wetK = sky2 === 1 ? 1 : 0; fogK = sky2 === 2 ? 1 : 0; darkK = sky2 === 3 ? 1 : 0; skyWas = ''; seenSky = sky2; if (sky2) setTimeout(() => state === 'play' && tellSky(), 4800); }
+function startSky() { if (guest()) return; sky2 = 0; if (canWeather() && mode() !== 'night') newSky(true); wetK = sky2 === 1 ? 1 : 0; fogK = sky2 === 2 ? 1 : 0; darkK = sky2 === 3 ? 1 : 0; skyWas = ''; seenSky = sky2; if (sky2) setTimeout(() => state === 'play' && tellSky(), 4800); }
 let seenSky = 0; const tellSky = () => say(sky2 === 1 ? snowy() ? 'It is snowing! The ground is slippery' : 'It is raining! The ground is slippery' : sky2 === 2 ? 'Fog! Nobody can see far' : sky2 === 3 ? 'It is night. Nobody can see far' : 'The sky is clear again', 2.4);
 const grip2 = () => 1 - .74 * wetK, farEyes = () => fogK > .5 ? 24 : darkK > .5 ? 34 : 999; // how well feet hold, and how far you can see somebody
 function weatherTick(dt) {
-  const live = state === 'play' || state === 'won' || state === 'lost' || paused(); if (!live) sky2 = 0; else if (state === 'play' && !guest() && canWeather() && (skyT -= dt) <= 0) newSky();
-  if (state === 'play' && sky2 !== seenSky) { seenSky = sky2; tellSky(); play(sky2 ? 'thunder' : 'coin'); }
+  const live = state === 'play' || state === 'won' || state === 'lost' || paused(); if (!live) sky2 = 0; else if (state === 'play' && !guest() && canWeather() && mode() !== 'night' && (skyT -= dt) <= 0) newSky();
+  if (state === 'play' && sky2 !== seenSky) { seenSky = sky2; if (mode() !== 'night') { tellSky(); play(sky2 ? 'thunder' : 'coin'); } }
   const go = (v, on2) => { const to = on2 ? 1 : 0; return !live ? 0 : Math.abs(to - v) < .004 ? to : v + clamp(to - v, -dt / 4, dt / 4); }; wetK = go(wetK, sky2 === 1); fogK = go(fogK, sky2 === 2); darkK = go(darkK, sky2 === 3); mixSky(); drops(dt);
   if (wetK > .5 && state === 'play' && !snowy() && (rainT -= dt) < 0) { rainT = .35; play('rain'); }
 }
