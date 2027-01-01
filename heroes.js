@@ -1,6 +1,6 @@
-// Your hero team: 12 heroes, two from every evolution, each with a name, a look and one special move. You choose three and they fight next to you.
+// Your hero team: 12 heroes, two from every evolution, each with a name, a look and one special move. They fight next to you, each one only in their own evolution: cavemen with cavemen, robots with robots.
 // They only come when you play alone (the big battle, every map, and Survive the nights), so friend battles stay fair.
-// save.heroes says who you have and their level, save.team who comes along. You always see what you get: there is nothing random here.
+// save.heroes says who you have and their level, save.rest who stays at home. You always see what you get: there is nothing random here.
 // hat and cape are the numbers from profile.js. do() is the special move: it gets the hero, the enemy and how strong the move is, and says false when there is nothing to do.
 const at9 = e => e.pos.clone().setY(ground(e.pos)), close9 = (u, R, n) => foesNear(u, u.pos, R).sort((a, b) => flat(a.pos, u.pos) - flat(b.pos, u.pos)).slice(0, n), pals9 = (u, R) => units.filter(o => o.team === u.team && !o.dead && flat(o.pos, u.pos) < R);
 const HEROES = {
@@ -17,17 +17,19 @@ const HEROES = {
   bolt: { name: 'Bolt 9', look: 'robot', type: 'soldier', hat: 0, cape: 6, gold: 220, move: 'Giant', text: 'Grows into a giant for 7 seconds', far: 14, do(u) { u.giant = time + 7; burst(u.pos.clone().setY(u.pos.y + 1), 16, [0xffc93c, 0xffffff], { speed: 6, size: .18 }); play('power', u.pos); } },
   zizi: { name: 'Zizi', look: 'robot', type: 'archer', hat: 8, cape: 3, gold: 210, move: 'Shrink ray', text: 'Makes four enemies tiny and weak', far: 20, do(u) { const L = close9(u, 22, 4).filter(o => !on(o, 'small')); if (!L.length) return false; for (const o of L) { show('shrink', mid(o), mid(o)); afflict(o, 'small', 7, 0, 0, u); } } },
 };
-const TEAM_MOST = 3, HERO_TOP = 5, heroUp = l => 50 + 50 * l; // what the next level costs
-const myHeroes = () => { const H = save.heroes ||= { grum: 1 }; for (const k in H) if (!HEROES[k] || !(H[k] >= 1)) delete H[k]; if (!H.grum) H.grum = 1; save.team = (Array.isArray(save.team) ? save.team : ['grum']).filter((k, i, L) => H[k] && L.indexOf(k) === i).slice(0, TEAM_MOST); return H; };
-const heroesOn = () => !duel() && (!one() || mode() === 'night') && !document.body.classList.contains('learn'), heroTeam = () => heroesOn() ? (myHeroes(), save.team) : [];
+const HERO_TOP = 5, heroUp = l => 50 + 50 * l; // what the next level costs
+const myHeroes = () => { const H = save.heroes ||= { grum: 1 }; for (const k in H) if (!HEROES[k] || !(H[k] >= 1)) delete H[k]; if (!H.grum) H.grum = 1; if (!Array.isArray(save.rest)) save.rest = []; delete save.team; return H; };
+const comesAlong = a => { const H = myHeroes(); return Object.keys(HEROES).filter(k => HEROES[k].look === a && H[k] && !save.rest.includes(k)); }; // who fights with you in evolution a
+const heroesOn = () => !duel() && (!one() || mode() === 'night') && !document.body.classList.contains('learn'), heroTeam = () => heroesOn() ? comesAlong(evo()) : [];
 const champForce = u => 1.2 + .18 * (u.lvl - 1);
 let heroBack = {};
 function callHero(k) {
-  const D = HEROES[k], l = myHeroes()[k], i = save.team.indexOf(k), at = player && !player.dead && place3(player.pos) === 'field' ? player.pos.clone().add(fwd(camYaw + PI + (i - 1) * .9, 2.6)) : undefined; if (at) { collide(at, player.pos, .5, 'us'); at.y = ground(at); }
-  const u = spawn('us', 'soldier', { foot: true, at }); u.champ = k; u.who = D.name; u.lvl = l; u.look = D.look; u.era = AGES[D.look].base; u.brave = .5; u.nerve = true; u.lane = (i - 1) * 3; u.worn = D.hat + 16 * D.cape; setType(u, D.type); u.hp = u.max = (D.type === 'archer' ? 90 : 120) * (1 + .2 * (l - 1)); u.skill = time + rand(4, 8); smoke(u.pos.clone().setY(u.pos.y + .8), 6, .7); return u;
+  const D = HEROES[k], l = myHeroes()[k], i = heroTeam().indexOf(k), at = player && !player.dead && place3(player.pos) === 'field' ? player.pos.clone().add(fwd(camYaw + PI + (i - .5) * 1.4, 2.6)) : undefined; if (at) { collide(at, player.pos, .5, 'us'); at.y = ground(at); }
+  const u = spawn('us', 'soldier', { foot: true, at }); u.champ = k; u.who = D.name; u.lvl = l; u.look = D.look; u.era = AGES[D.look].base; u.brave = .5; u.nerve = true; u.lane = (i - .5) * 5; u.worn = D.hat + 16 * D.cape; setType(u, D.type); u.hp = u.max = (D.type === 'archer' ? 90 : 120) * (1 + .2 * (l - 1)); u.skill = time + rand(4, 8); smoke(u.pos.clone().setY(u.pos.y + .8), 6, .7); return u;
 }
 function heroesTick(dt) {
-  if (state !== 'play') { heroBack = {}; return; } const T3 = heroTeam(); if (!T3.length || !player) return;
+  if (state !== 'play') { heroBack = {}; return; } const T3 = heroTeam(); for (const u of units.filter(u => u.champ && !u.dead && !T3.includes(u.champ))) drop(units, u); // you changed the evolution in the middle of a battle
+  if (!T3.length || !player) return;
   for (const k of T3) { const u = units.find(u => u.champ === k); if (!u) { if (heroBack[k] === undefined) heroBack[k] = 0; if ((heroBack[k] -= dt) <= 0 && !player.dead) { callHero(k); delete heroBack[k]; } continue; } if (u.dead) { heroBack[k] = 20; continue; }
     if (u.skill > time || u.stun > 0 || on(u, 'ice') || on(u, 'chick')) continue; const D = HEROES[k], e = D.any ? null : nearest(foesNear(u, u.pos, D.far).filter(e => sees(u, e)), u.pos); if (!D.any && !e) { u.skill = time + .6; continue; }
     if (D.do(u, e, champForce(u)) === false) { u.skill = time + 1; continue; } u.skill = time + (D.any ? 15 : 13) - u.lvl * .8; number(u.pos, D.move + '!', '#ffe066', .9); }
@@ -40,16 +42,17 @@ function takeHeroPics() {
   if (heroPics) return; heroPics = {}; const s = new T.Scene(), c = new T.PerspectiveCamera(28, 1.5, .1, 50); lights(s); renderer.setSize(240, 160, false);
   for (const k in HEROES) { const D = HEROES[k], f = makeFighter('us', D.type, true, D.look); if (hatParts[D.hat]) { const q = meshOf(cached('hat' + D.hat, hatParts[D.hat])); f.m.body.add(q); if (D.hat === 4) { const p = meshOf(cached('prop4', () => [P(box(.8, .03, .12), 0xe2503d, [0, 0, 0])])); p.position.set(0, 2.56, -.02); q.add(p); } } if (capeParts[D.cape]) { const q = meshOf(cached('cape' + D.cape, capeParts[D.cape])); q.position.set(0, 1.28, -.4); q.rotation.x = .2; f.m.body.add(q); } const big = D.type === 'bike'; f.root.rotation.y = big ? .9 : .4; s.add(f.root); c.position.set(0, big ? 2.2 : 1.8, big ? 6 : 4.9); c.lookAt(0, big ? 1.3 : 1.35, 0); renderer.setClearColor(0, 0); renderer.clear(); renderer.render(s, c); heroPics[k] = renderer.domElement.toDataURL(); s.remove(f.root); } resize();
 }
-function openHeroes(from) { heroFrom = from; takeHeroPics(); $(from).hidden = true; $('hro').hidden = false; dressHeroes(); $('hro').scrollTop = 0; }
+function openHeroes(from) { heroFrom = from; heroNow = Object.keys(HEROES).find(k => HEROES[k].look === evo()); takeHeroPics(); $(from).hidden = true; $('hro').hidden = false; dressHeroes(); $('hro').scrollTop = 0; }
 function closeHeroes() { $('hro').hidden = true; if (heroFrom === 'shop') shop(); else { $('title').hidden = false; dressHeroBtn(); } }
 function dressHeroes() {
-  const H = myHeroes(), N = Object.keys(H).length; $('hrn').textContent = 'Your team: ' + save.team.length + ' of ' + TEAM_MOST + ' · You have ' + N + ' of ' + Object.keys(HEROES).length + ' heroes · ' + save.gold + ' gold'; const g = $('hrg'); g.textContent = '';
-  for (const k in HEROES) { const D = HEROES[k], l = H[k], b = card(g, D.name, heroPics[k], D.text, l ? (save.team.includes(k) ? 'In your team' : 'Level ' + l) : D.gold + ' gold', () => { heroNow = k; play('coin'); again9(); }, { sel: k === heroNow }); if (save.team.includes(k)) b.classList.add('mine'); if (!l) b.classList.add('locked'); }
-  const D = HEROES[heroNow], l = H[heroNow], inTeam = save.team.includes(heroNow), a = $('hra'), u = $('hru'); $('hrt').textContent = D.name + (l ? ', level ' + l + ' of ' + HERO_TOP : '') + '. ' + D.move + ': ' + D.text.charAt(0).toLowerCase() + D.text.slice(1) + '.';
-  a.textContent = !l ? 'Unlock: ' + D.gold + ' gold' : inTeam ? 'Take out of the team' : 'Put in the team'; a.disabled = !l && save.gold < D.gold; u.hidden = !l; u.textContent = l >= HERO_TOP ? 'Highest level' : 'Level up: ' + heroUp(l || 1) + ' gold'; u.disabled = l >= HERO_TOP || save.gold < heroUp(l || 1);
-  a.onclick = () => { if (!l) { if (save.gold < D.gold) return; save.gold -= D.gold; H[heroNow] = 1; if (save.team.length < TEAM_MOST) save.team.push(heroNow); play('power'); } else if (inTeam) save.team = save.team.filter(k => k !== heroNow); else if (save.team.length >= TEAM_MOST) return void ($('hrt').textContent = 'Your team is full. Take somebody out first.'); else save.team.push(heroNow); store(); again9(); };
+  const H = myHeroes(), N = Object.keys(H).length, first = [evo(), ...Object.keys(AGES).filter(a => a !== evo())]; $('hrn').textContent = 'You have ' + N + ' of ' + Object.keys(HEROES).length + ' heroes · ' + save.gold + ' gold'; const g = $('hrg'); g.textContent = '';
+  for (const a of first) { const box = document.createElement('div'), h = document.createElement('h3'); box.className = 'two9'; h.textContent = AGES[a].name + (a === evo() ? ' (you play this now)' : ''); box.append(h); g.append(box);
+    for (const k in HEROES) { const D = HEROES[k], l = H[k]; if (D.look !== a) continue; const b = card(box, D.name, heroPics[k], D.text, l ? save.rest.includes(k) ? 'Stays at home' : 'Comes along' : D.gold + ' gold', () => { heroNow = k; play('coin'); again9(); }, { sel: k === heroNow }); if (l && !save.rest.includes(k)) b.classList.add('mine'); if (!l) b.classList.add('locked'); } }
+  const D = HEROES[heroNow], l = H[heroNow], rests = save.rest.includes(heroNow), a = $('hra'), u = $('hru'); $('hrt').textContent = D.name + (l ? ', level ' + l + ' of ' + HERO_TOP : '') + '. Only in ' + AGES[D.look].name + '. ' + D.move + ': ' + D.text.charAt(0).toLowerCase() + D.text.slice(1) + '.';
+  a.textContent = !l ? 'Unlock: ' + D.gold + ' gold' : rests ? 'Come along' : 'Stay at home'; a.disabled = !l && save.gold < D.gold; u.hidden = !l; u.textContent = l >= HERO_TOP ? 'Highest level' : 'Level up: ' + heroUp(l || 1) + ' gold'; u.disabled = l >= HERO_TOP || save.gold < heroUp(l || 1);
+  a.onclick = () => { if (!l) { if (save.gold < D.gold) return; save.gold -= D.gold; H[heroNow] = 1; play('power'); } else save.rest = rests ? save.rest.filter(k => k !== heroNow) : [...save.rest, heroNow]; store(); again9(); };
   u.onclick = () => { if (!(H[heroNow] < HERO_TOP) || save.gold < heroUp(H[heroNow])) return; save.gold -= heroUp(H[heroNow]); H[heroNow]++; play('power'); store(); again9(); };
 }
 function again9() { const y = $('hro').scrollTop; dressHeroes(); $('hro').scrollTop = y; }
-const dressHeroBtn = () => { if (typeof dressMine === 'function' && !duel()) dressMine(); myHeroes(); $('hrb').textContent = $('hrs').textContent = 'Hero team (' + save.team.length + ' of ' + TEAM_MOST + ')'; };
+const dressHeroBtn = () => { if (duel()) return; if (typeof dressMine === 'function' && !duel()) dressMine(); myHeroes(); $('hrb').textContent = $('hrs').textContent = 'Hero team (' + comesAlong(evo()).length + ' of 2)'; };
 $('hrb').onclick = () => openHeroes('title'); $('hrs').onclick = () => openHeroes('shop'); $('hrz').onclick = closeHeroes; dressHeroBtn();

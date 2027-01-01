@@ -1,4 +1,4 @@
-// The dragon: it comes once in every big battle and attacks both castles. The team that hurts it most can ride it for 30 seconds.
+// The dragon: only when it is turned on in Settings, it comes once in every big battle and attacks both castles. The team that hurts it most can ride it for 30 seconds.
 // The computer that runs the battle moves it and sends it along (s.dr). For the shots it is like a crystal without a team, see gemAt and smash in goals.js.
 const DRAGON_ST = ['come', 'fly', 'land', 'fall', 'wait', 'ride', 'leave'], RIDE = 30; let dragon = null, dragonT = 60, dragonM = null;
 const dragonParts = () => { const C = 0x7a3fc0, D = 0x52288a, Y = 0xffc857, L = [P(ball(1.15, 16, 12), C, [0, 0, 0], [0, 0, 0], { s: [.9, .85, 1.7] }), P(ball(1, 14, 10), Y, [0, -.28, .1], [0, 0, 0], { s: [.75, .75, 1.6] })];
@@ -52,3 +52,7 @@ function dragonTick(dt) {
 let seenDr = 'x';
 const packDragon = () => dragon ? [DRAGON_ST.indexOf(dragon.st), ...[dragon.p.x, dragon.p.y, dragon.p.z, dragon.yaw].map(v => Math.round(v * 10) / 10), Math.ceil(dragon.hp), dragon.max, dragon.own ? SIDES.indexOf(dragon.own) : -1, dragon.rider, Math.ceil(dragon.t)] : 0;
 function readDragon(a) { if (!Array.isArray(a)) { if (dragon) clearDragon(); seenDr = 'x'; return; } const n = i => num(a[i], -200, 1e5), p = V(n(1) * mir(), n(2), n(3) * mir()), yaw = n(4) + (mir() < 0 ? PI : 0); if (!dragon) { dragon = { drake: 1, p: p.clone(), yaw, hit: 0, dmg: { us: 0, them: 0 } }; say('A dragon is coming! Beat it and you can ride it', 3.5); play('horn'); } Object.assign(dragon, { st: DRAGON_ST[n(0)] || 'fly', to: p, toYaw: yaw, hp: n(5), max: Math.max(1, n(6)), own: SIDES[n(7)] ? sideOf(SIDES[n(7)]) : null, rider: n(8), t: n(9) }); }
+
+// ---------- the switch in Settings: the normal game has no dragon ----------
+function setDragon(on3) { opt.dra = on3 ? 'on' : 'off'; keepOpt(); if (!guest()) { if (!on3) { dragonT = 0; if (dragon && dragon.st !== 'ride') clearDragon(); } else if (!dragon && dragonT <= 0) dragonT = 20; } showSettings(); }
+function dressDragon() { document.querySelectorAll('[data-dra]').forEach(b => { b.classList.toggle('sel', (b.dataset.dra === 'on') === (opt.dra === 'on')); b.onclick = () => setDragon(b.dataset.dra === 'on'); }); $('dsw').textContent = guest() ? 'The player who made the room chooses this.' : opt.dra === 'on' ? 'It comes once in every big battle. Beat it and you can ride it.' : 'The normal game has no dragon.'; }

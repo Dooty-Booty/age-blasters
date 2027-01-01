@@ -135,7 +135,7 @@ body.touch:has(#tools:not([hidden])) #gear{background:#0003;border:2.5px solid #
 @media(max-width:640px) and (orientation:portrait){body:has(#dead:not([hidden])) #tools #cam{display:none}body:has(#dead:not([hidden])) #tools #lv{top:96px;bottom:auto}}@media(max-width:640px){#cards.six .send{width:53px}#cards.six .send span{font-size:12px}#cards.six{gap:4px}#abe div{grid-template-columns:72px 1fr;gap:0 10px}#abe img{grid-row:1/4}#dead .row.five{gap:5px}#dead .five .card h3{font-size:13px}}
 @media(max-height:520px){.card em,#abe em{font-size:11.5px;line-height:1.1}#abe{gap:3px}}
 #bld{position:absolute;top:118px;left:0;right:0;display:flex;gap:8px;justify-content:center;align-items:center}#bld[hidden]{display:none}#bld button{font-size:17px;padding:6px 12px;background:var(--stone);pointer-events:auto;box-shadow:0 3px 0 var(--ink)}#bld .no{opacity:.55}#blc{color:#fff;font-size:20px}@media(max-height:480px){#bld{top:76px}#bld button{font-size:15px;padding:4px 10px}#blc{font-size:16px}body:has(#bld:not([hidden])) #msg{top:38%;font-size:22px}}
-#hro{background:#16202ef7;gap:10px}#hro p{margin:0}#hrn{color:var(--gold);font:900 20px/1.2 "Londrina Solid",Impact,sans-serif}#hrd{position:sticky;bottom:0;z-index:1;background:#16202e;border:3px solid var(--ink);border-radius:14px;padding:8px 12px;display:grid;gap:8px;width:min(860px,100%)}@media(min-width:641px){#hrg{grid-template-columns:repeat(6,minmax(0,1fr))}}@media(min-width:641px) and (max-width:1000px) and (min-height:481px){#hrg{grid-template-columns:repeat(4,minmax(0,1fr))}}#hrg .mine{box-shadow:inset 0 0 0 4px #57b94f,0 4px 0 var(--ink)}#hrg .locked img{opacity:.55}body:has(#hro:not([hidden])) #gear{display:none}@media(max-height:480px){#hrd{padding:4px 8px;gap:4px}#hrt{font-size:14px}#hrd button{font-size:16px;padding:4px 12px}}
+#hro{background:#16202ef7;gap:10px}#hro p{margin:0}#hrn{color:var(--gold);font:900 20px/1.2 "Londrina Solid",Impact,sans-serif}#hrd{position:sticky;bottom:0;z-index:1;background:#16202e;border:3px solid var(--ink);border-radius:14px;padding:8px 12px;display:grid;gap:8px;width:min(860px,100%)}#hrg{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.two9{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:start}.two9>h3{grid-column:1/-1;margin:0;font:900 22px/1.1 "Londrina Solid",Impact,sans-serif;color:var(--gold)}@media(max-width:1000px) and (min-height:481px){#hrg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px) and (min-height:481px){#hrg{grid-template-columns:minmax(0,1fr)}}#hrg .mine{box-shadow:inset 0 0 0 4px #57b94f,0 4px 0 var(--ink)}#hrg .locked img{opacity:.55}body:has(#hro:not([hidden])) #gear{display:none}@media(max-height:480px){#hrn+p{display:none}#hrd{padding:4px 8px;gap:4px}#hrt{font-size:14px}#hrd button{font-size:16px;padding:4px 12px}}
 .quick #ra{display:none}#title .pick #qm{background:var(--gold)}#gmb{font-size:19px;padding:7px 16px;margin:0}#gmb.ready{background:#bfe3a6}#gmb:disabled{opacity:.75}@media(max-height:480px){#gmb{font-size:16px;padding:4px 12px}#tp{display:none}#title{gap:8px}#title .pick{gap:6px}#title .pick button{font-size:16px;padding:5px 11px}}
 #hti{width:min(420px,80vw,90vh);background:#7cc05a;border:3px solid var(--ink);border-radius:18px}@media(max-height:480px){#hti{width:240px}}@media(prefers-reduced-motion:no-preference){#hti.shake{animation:egg .28s linear infinite}#hti.pop{animation:pop .5s ease-out}}@keyframes egg{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}}
 </style></head><body>
@@ -169,7 +169,7 @@ body.touch:has(#tools:not([hidden])) #gear{background:#0003;border:2.5px solid #
 </section>
 <section class="panel" id="lnd" hidden><h2>Well done, you can play!</h2><p id="lnp"></p><button id="lng">Start a real battle</button><button id="lnb" class="alt">Back to the start</button></section>
 <section class="panel" id="pf" hidden><h2 id="pfl"></h2><div class="bar" id="pfx"><i></i><b></b></div><h3 class="big">Today's tasks</h3><div id="pft"></div><div class="pows" id="pfc"></div><button id="pfz">Back</button></section>
-<section class="panel" id="hro" hidden><h2>Your hero team</h2><p id="hrn"></p><p>Choose three heroes. They fight next to you when you play alone.</p><div class="pows" id="hrg"></div><div id="hrd"><p id="hrt" role="status"></p><div class="pick"><button id="hra"></button><button id="hru" class="alt"></button><button id="hrz" class="alt">Back</button></div></div></section>
+<section class="panel" id="hro" hidden><h2>Your hero team</h2><p id="hrn"></p><p>Every hero fights next to you in their own evolution, when you play alone.</p><div class="pows" id="hrg"></div><div id="hrd"><p id="hrt" role="status"></p><div class="pick"><button id="hra"></button><button id="hru" class="alt"></button><button id="hrz" class="alt">Back</button></div></div></section>
 <section class="panel" id="htc" hidden><h2 id="hth" role="status"></h2><img id="hti" alt=""><button id="htb">Great!</button></section>
 <section class="panel" id="shop" hidden><h2 id="sh"></h2><p id="ss"></p><p class="big" id="purse"></p><div class="pick"><button id="mpb" class="alt"></button><button id="ls" class="alt"></button><button id="hrs" class="alt"></button></div><div class="row" id="cls"></div><div class="row" id="ups"></div><h3 class="big">Build in front of your castle</h3><div id="bdt" class="pick"></div><p id="bds"></p><div id="bd"><i>Their castle is this way</i><div id="bdg"></div><i>Our gate</i></div><h3 id="pt" class="big"></h3><div class="pows" id="pw"></div><h3 id="tpt" class="big"></h3><div class="pows" id="tpw"></div><div class="pick"><button data-place="field">Start on the battlefield</button><button data-place="castle">Start inside our castle</button></div><button id="go"></button><button id="sl" class="alt">Leave the game</button></section>
 <section class="panel" id="dead" hidden><h2 id="dt"></h2><div class="row" id="dc"></div><div class="pick"><button data-place="field">Start on the battlefield</button><button data-place="castle">Start inside our castle</button></div></section>
@@ -198,35 +198,36 @@ body.touch:has(#tools:not([hidden])) #gear{background:#0003;border:2.5px solid #
  <h3>Sound</h3><div id="vols"><label for="rm">Music</label><input id="rm" type="range" min="0" max="100" step="5"><b id="rmt"></b><label for="rv">Sounds</label><input id="rv" type="range" min="0" max="100" step="5"><b id="rvt"></b></div>
  <h3>Bots</h3><div class="pick"><button data-level="easy"></button><button data-level="medium"></button><button data-level="hard"></button><button data-level="super"></button></div><p id="lvt"></p>
  <h3>Weather</h3><div class="pick"><button data-wea="on">Changing</button><button data-wea="off">Always clear</button></div><p id="wet"></p>
+ <h3>Dragon in the big battle</h3><div class="pick"><button data-dra="off">No dragon</button><button data-dra="on">Dragon</button></div><p id="dsw"></p>
  <h3>Weapons</h3><div class="pick"><button data-arms="normal">Normal</button><button data-arms="crazy">Crazy</button></div><p id="art"></p>
  <h3>Evolution</h3><div class="pick" id="ages"></div><p id="evt"></p>
  <button id="sb">Done</button></section>
 <div id="feed" role="status"></div><div id="emo" hidden></div>
 <button id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.200"/><path d="M10 2.500h4l.6 2.900 2 1.100 2.800-1 2 3.500-2.200 1.900v2.200l2.200 1.900-2 3.500-2.800-1-2 1.100-.6 2.900h-4l-.6-2.900-2-1.100-2.800 1-2-3.500 2.200-1.900v-2.200L2.600 9l2-3.500 2.800 1 2-1.100z"/></svg><span>Settings</span></button>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="models.js?v=29"></script>
-<script src="ages.js?v=29"></script>
-<script src="powers.js?v=29"></script>
-<script src="maps.js?v=29"></script>
-<script src="goals.js?v=29"></script>
-<script src="modes.js?v=29"></script>
-<script src="modes2.js?v=29"></script>
-<script src="race.js?v=29"></script>
-<script src="eggs.js?v=29"></script>
-<script src="night.js?v=29"></script>
-<script src="traps.js?v=29"></script>
-<script src="ninja.js?v=29"></script>
-<script src="game.js?v=29"></script>
-<script src="versus.js?v=29"></script>
-<script src="quick.js?v=29"></script>
-<script src="social.js?v=29"></script>
-<script src="music.js?v=29"></script>
-<script src="profile.js?v=29"></script>
-<script src="pets.js?v=29"></script>
-<script src="heroes.js?v=29"></script>
-<script src="mine.js?v=29"></script>
-<script src="weather.js?v=29"></script>
-<script src="build.js?v=29"></script>
-<script src="dragon.js?v=29"></script>
-<script src="learn.js?v=29"></script>
+<script src="models.js?v=30"></script>
+<script src="ages.js?v=30"></script>
+<script src="powers.js?v=30"></script>
+<script src="maps.js?v=30"></script>
+<script src="goals.js?v=30"></script>
+<script src="modes.js?v=30"></script>
+<script src="modes2.js?v=30"></script>
+<script src="race.js?v=30"></script>
+<script src="eggs.js?v=30"></script>
+<script src="night.js?v=30"></script>
+<script src="traps.js?v=30"></script>
+<script src="ninja.js?v=30"></script>
+<script src="game.js?v=30"></script>
+<script src="versus.js?v=30"></script>
+<script src="quick.js?v=30"></script>
+<script src="social.js?v=30"></script>
+<script src="music.js?v=30"></script>
+<script src="profile.js?v=30"></script>
+<script src="pets.js?v=30"></script>
+<script src="heroes.js?v=30"></script>
+<script src="mine.js?v=30"></script>
+<script src="weather.js?v=30"></script>
+<script src="build.js?v=30"></script>
+<script src="dragon.js?v=30"></script>
+<script src="learn.js?v=30"></script>
 </body></html>

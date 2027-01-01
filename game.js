@@ -7,7 +7,7 @@ const turn = (a, b, t) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * Mat
 const flat = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, isPhone = matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0 && !matchMedia('(any-pointer:fine)').matches || /[?&]touch/.test(location.search);
 // What the player picked in Settings: ctl is '' (guess), 'phone' or 'laptop'; evo is one of AGES (see ages.js).
-const opt = { ctl: '', evo: 'mod', name: '', crazy: false, map: 'valley', view: 'first', mode: '', level: 'medium', vol: 100, mus: 70, wea: 'on' }; try { Object.assign(opt, JSON.parse(localStorage.getItem('castle-war-settings'))); } catch {} if (!isAge(opt.evo)) opt.evo = 'mod'; if (!isMap(opt.map)) opt.map = 'valley';
+const opt = { ctl: '', evo: 'mod', name: '', crazy: false, map: 'valley', view: 'first', mode: '', level: 'medium', vol: 100, mus: 70, wea: 'on', dra: 'off' }; try { Object.assign(opt, JSON.parse(localStorage.getItem('castle-war-settings'))); } catch {} if (!isAge(opt.evo)) opt.evo = 'mod'; if (!isMap(opt.map)) opt.map = 'valley';
 let touch = opt.ctl ? opt.ctl === 'phone' : isPhone; document.body.classList.toggle('touch', touch);
 
 const CLASSES = {
@@ -566,7 +566,7 @@ const guards = { us: () => [3 + Math.floor(save.up.army / 2), 2], them: () => ca
 function postGuards(t) { if (!kingMap()) return; const [n, e] = duel() ? [4, 3] : guards[t](), f = forts[t], free = p => !units.some(u => !u.dead && u.team === t && u.post && flat(u.post, p) < .5); for (const [list, max, elite] of [[POSTS, n, false], [ROYAL, e, true]]) for (const [x, z] of list.slice(0, max)) { const p = W(f, x, z); if (free(p)) { spawn(t, 'soldier', { guard: true, elite, at: p.clone(), post: p }); if (timers.posted) return; } } }
 function startRound() {
   clearField(); myTool = 0; rested = {}; $('pow').hidden = $('trp').hidden = $('mps').hidden = true; dressMap(); const news = mood(!MAP.look ? save.round : LOOKS2[MAP.look].sky); forts.us.cage.visible = !!caged(); armyLeft = armyMax = caged() ? 14 + save.round * 4 : 0; resetForts(); state = 'play'; dressCards(); order = caged() ? 'defend' : 'attack'; supplies = 5; timers = { us: 1, them: 1, tower: 9, potion: 5, guard: 12 }; myKit = 'soldier'; startTally(); my.kingMap = kingMap(); startGoal(); document.body.classList.toggle('even', !kingMap()); document.body.classList.toggle('one', one()); document.body.classList.toggle('bare', !!rule().bare); document.body.classList.toggle('race', racing()); $('ol').textContent = one() ? 'You' : kingMap() ? 'Our castle' : 'Our team'; for (const id of ['title', 'shop', 'over', 'dead', 'set', 'res', 'mds']) $(id).hidden = true; $('hud').hidden = $('tools').hidden = false; $('touch').hidden = !touch; document.body.classList.toggle('touch', touch);
-  startSky(); raiseBuilds(); clearDragon(); seenDr = 'x'; dragonT = rand(50, 75); hero(); if (!guest()) { if (!one()) for (let i = 0; i < 3; i++) { spawn('us', 'soldier'); spawn('them', 'soldier'); } for (const t in guards) postGuards(t); startBots(); } timers.posted = true;
+  startSky(); raiseBuilds(); clearDragon(); seenDr = 'x'; dragonT = opt.dra === 'on' ? rand(50, 75) : 0; hero(); if (!guest()) { if (!one()) for (let i = 0; i < 3; i++) { spawn('us', 'soldier'); spawn('them', 'soldier'); } for (const t in guards) postGuards(t); startBots(); } timers.posted = true;
   if (!kingMap()) for (let i = 0; i < 4; i++) addPotion(safeSpot()); else for (const [t, x, z] of [['us', 9, -10], ['us', -9, -10], ['them', 9, -10], ['them', -8, -46], ['us', 8, -46]]) addPotion(W(forts[t], x, z)); addPotion(safeSpot());
   say(one() ? rule().name + ': ' + rule().text : !kingMap() ? MAP.name + ': ' + MAP.text : duel() ? 'Break their gate and take their king!' : caged() ? 'They want their king back! Guard the cage!' : 'Round ' + save.round + '. ' + news, kingMap() ? 2.8 : 4.5); play('horn'); lock();
 }
@@ -675,7 +675,7 @@ $('snd').onclick = () => { sound = !sound; setVolume(); $('snd').textContent = s
 
 // ---------- settings ----------
 function showSettings() {
-  dressVolume(); dressWeather();
+  dressHeroBtn(); dressVolume(); dressWeather(); dressDragon();
   $('set').hidden = false; document.querySelectorAll('[data-ctl]').forEach(b => { b.classList.toggle('sel', (b.dataset.ctl === 'phone') === touch); b.onclick = () => setControls(b.dataset.ctl); }); const E = $('ages'); E.textContent = ''; for (const a in AGES) { const b = document.createElement('button'), im = new Image(); im.src = pics[a + 'soldier']; im.alt = ''; b.dataset.evo = a; b.classList.toggle('sel', a === opt.evo); b.append(im, AGES[a].name); b.onclick = () => setEvolution(a); E.append(b); }
   document.querySelectorAll('[data-view]').forEach(b => { b.classList.toggle('sel', b.dataset.view === (opt.view === 'third' ? 'third' : 'first')); b.onclick = () => setView(b.dataset.view); });
   document.querySelectorAll('[data-level]').forEach(b => { b.textContent = BOT_LV[b.dataset.level].name; b.classList.toggle('sel', b.dataset.level === (Object.hasOwn(BOT_LV, opt.level) ? opt.level : 'medium')); b.onclick = () => setLevel(b.dataset.level); });
